@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO & Open Graph Meta Tags -->
+    <title>PulseTools AI — 22 Free AI Micro-Tools for Creators, Writers &amp; Devs</title>
+    <meta name="description" content="Use 22 free, fast, browser-based AI micro-tools with zero login. Viral title generators, code explainers, JSON formatters, resume enhancers, UTM builders, and more.">
+    <meta property="og:title" content="PulseTools AI — 22 Free AI Micro-Tools Hub">
+    <meta property="og:description" content="Instant client-side tools for creators, students, developers, and marketers. Privacy-first, no signup required.">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Configure Tailwind dark mode and Inter font stack
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Base dark-mode styling and custom scrollbars */
+        body { background-color: #020617; color: #f1f5f9; font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(12px); }
+        .fade-in { animation: fadeIn 0.22s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .shimmer {
+            background: linear-gradient(90deg, rgba(30,41,59,0.5) 25%, rgba(51,65,85,0.75) 50%, rgba(30,41,59,0.5) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.1s infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Ambient Background Glow -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 left-1/4 w-[28rem] h-[28rem] bg-indigo-600/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 right-1/4 w-[26rem] h-[26rem] bg-violet-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/2 w-[24rem] h-[24rem] bg-cyan-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Header / Navbar -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <button type="button" id="header-logo-btn" class="flex items-center gap-3 text-left group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition">
+                    <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-base sm:text-lg font-bold tracking-tight bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">PulseTools AI</span>
+                    <span class="hidden sm:block text-[11px] text-slate-400">Global Micro-Tools Hub</span>
+                </div>
+            </button>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>22 Live Tools &bull; No Login</span>
+                </div>
+
+                <!-- Buy Me a Coffee Support Link -->
+                <a href="https://buymeacoffee.com/dev07" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold transition">
+                    <i data-lucide="coffee" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Buy Me a Coffee</span>
+                    <span class="sm:hidden">Support</span>
+                </a>
+
+                <!-- History Drawer Trigger -->
+                <button type="button" id="btn-open-history" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-medium transition">
+                    <i data-lucide="history" class="w-4 h-4 text-cyan-400"></i>
+                    <span class="hidden sm:inline">History</span>
+                    <span id="history-count-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-cyan-500 text-slate-950 text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- HUB OVERVIEW VIEW -->
+        <section id="hub-view" class="fade-in space-y-8">
+            <!-- Hero + Search -->
+            <div class="text-center max-w-3xl mx-auto pt-2 sm:pt-4 space-y-4">
+                <div class="inline-flex lg:hidden items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-[11px] font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>22 Live Tools &bull; No Login</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                    Fast, Smart <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">AI Micro-Tools</span> in One Hub
+                </h1>
+                <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto">
+                    22 instant client-side tools for Creators, Writers, Developers, and Businesses. 100% free, zero signup, privacy-first.
+                </p>
+
+                <!-- Real-Time Search Bar -->
+                <div class="relative max-w-xl mx-auto pt-2">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 mt-1 pointer-events-none"></i>
+                    <input id="tool-search-input" type="text" placeholder="Search 22 tools... (e.g. JSON, SEO, Email, Password)"
+                        class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 shadow-xl transition">
+                    <button type="button" id="btn-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 mt-1 p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Clear search">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="category-pills" class="flex flex-wrap items-center justify-center gap-2 pt-2">
+                    <button type="button" data-category="all" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-indigo-500/20 border-indigo-500/50 text-indigo-200">All (22)</button>
+                    <button type="button" data-category="pinned" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 inline-flex items-center gap-1.5">
+                        <i data-lucide="star" class="w-3.5 h-3.5"></i> Pinned (<span id="pinned-pill-count">0</span>)
+                    </button>
+                    <button type="button" data-category="Creators" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Creators (6)</button>
+                    <button type="button" data-category="Writing" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Writing (6)</button>
+                    <button type="button" data-category="Dev" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Dev (5)</button>
+                    <button type="button" data-category="Business" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Business (5)</button>
+                </div>
+            </div>
+
+            <!-- Pinned Tools Section -->
+            <div id="pinned-section" class="hidden space-y-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-amber-300">Pinned Tools</h2>
+                </div>
+                <div id="pinned-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- All / Filtered Tools Grid -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 id="grid-heading" class="text-sm font-semibold uppercase tracking-wider text-slate-400">All Micro-Tools</h2>
+                    <span id="results-count" class="text-xs text-slate-500">Showing 22 tools</span>
+                </div>
+                <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+                <div id="empty-state" class="hidden py-14 text-center rounded-2xl glass border border-slate-800/80">
+                    <i data-lucide="search-x" class="w-10 h-10 text-slate-600 mx-auto mb-3"></i>
+                    <p class="text-sm font-medium text-slate-300" id="empty-state-title">No tools found</p>
+                    <p class="text-xs text-slate-500 mt-1" id="empty-state-sub">Try a different keyword or switch category filter.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEDICATED TOOL WORKSPACE VIEW -->
+        <section id="workspace-view" class="hidden fade-in max-w-4xl mx-auto space-y-4">
+            <!-- Top Bar -->
+            <div class="flex items-center justify-between gap-3">
+                <button type="button" id="btn-back-hub" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-medium transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Back to Hub
+                </button>
+                <button type="button" id="btn-workspace-pin" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium transition">
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                    <span id="workspace-pin-label">Pin Tool</span>
+                </button>
+            </div>
+
+            <!-- Main Tool Card -->
+            <div class="rounded-2xl glass border border-slate-800/90 p-5 sm:p-8 shadow-2xl space-y-6">
+                <!-- Header -->
+                <div class="flex items-start gap-4">
+                    <div id="ws-icon-box" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"></div>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h1 id="ws-title" class="text-xl sm:text-2xl font-bold text-white"></h1>
+                            <span id="ws-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border"></span>
+                        </div>
+                        <p id="ws-desc" class="text-sm text-slate-400"></p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Form Container -->
+                <form id="ws-form" class="space-y-4">
+                    <div id="ws-fields" class="space-y-4"></div>
+                    <div class="pt-1 flex flex-wrap items-center gap-3">
+                        <button type="submit" id="ws-submit-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 hover:from-indigo-500 hover:via-violet-500 hover:to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 inline-flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span id="ws-submit-label">Generate Output</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Shimmer Loader -->
+                <div id="ws-loading" class="hidden pt-4 border-t border-slate-800 space-y-3">
+                    <div class="h-4 w-36 rounded-lg shimmer"></div>
+                    <div class="h-24 w-full rounded-xl shimmer"></div>
+                    <div class="h-14 w-3/4 rounded-xl shimmer"></div>
+                </div>
+
+                <!-- Output Area -->
+                <div id="ws-output-container" class="hidden pt-6 border-t border-slate-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Generated Output</h2>
+                            <span id="ws-output-meta" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/25"></span>
+                        </div>
+                        <button type="button" id="ws-copy-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white border border-slate-700 hover:border-indigo-500 text-xs font-medium transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            Copy Output
+                        </button>
+                    </div>
+                    <div id="ws-output" class="p-4 sm:p-5 rounded-xl bg-slate-950/90 border border-slate-800 text-slate-200 text-sm leading-relaxed whitespace-pre-wrap font-normal overflow-x-auto"></div>
+                    <!-- Extra interactive widget (e.g. Regex live test box) -->
+                    <div id="ws-extra-widget" class="hidden"></div>
+                </div>
+
+                <!-- Recommended Partner Affiliate Card -->
+                <div id="affiliate-card" class="mt-6 p-4 sm:p-5 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Recommended Partner</span>
+                        <p class="text-sm text-slate-100 font-semibold">Launch your own fast global website like PulseTools AI</p>
+                        <p class="text-xs text-slate-400">Get high-speed global web hosting with free SSL &amp; domain &mdash; built for creators &amp; developers.</p>
+                    </div>
+                    <a href="https://www.hostinger.com/?REFERRALCODE=YOUR_CODE" target="_blank" rel="sponsored nofollow noopener noreferrer"
+                       class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition">
+                        <span>Explore Deal</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AdSense-Ready Footer -->
+    <footer class="mt-12 border-t border-slate-800/80 bg-slate-950/70 py-8 px-4 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto space-y-3">
+            <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+                <button type="button" onclick="openInfoModal('about')" class="hover:text-white transition">About Us</button>
+                <button type="button" onclick="openInfoModal('privacy')" class="hover:text-white transition">Privacy Policy</button>
+                <button type="button" onclick="openInfoModal('terms')" class="hover:text-white transition">Terms of Service</button>
+                <button type="button" onclick="openInfoModal('contact')" class="hover:text-white transition">Contact &amp; Advertise</button>
+            </div>
+            <p class="text-slate-500">&copy; 2026 PulseTools AI. All 22 tools run locally in your browser &bull; Privacy-First &amp; Zero Signup.</p>
+        </div>
+    </footer>
+
+    <!-- Reusable Legal & Info Modal -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" onclick="if(event.target===this) closeInfoModal()">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative fade-in">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <h3 id="info-modal-title" class="text-lg font-bold text-white"></h3>
+                <button type="button" onclick="closeInfoModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="info-modal-body" class="text-sm text-slate-300 space-y-3 leading-relaxed max-h-[65vh] overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <!-- History Drawer Backdrop -->
+    <div id="history-backdrop" class="hidden fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm"></div>
+
+    <!-- History Drawer Panel -->
+    <aside id="history-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-250 flex flex-col">
+        <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="history" class="w-5 h-5 text-cyan-400"></i>
+                <div>
+                    <h2 class="text-sm font-bold text-white">Recent History</h2>
+                    <p class="text-[11px] text-slate-400">Last 5 generated outputs (saved locally)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" id="btn-clear-history" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 text-xs font-medium transition">Clear</button>
+                <button type="button" id="btn-close-history" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        <div id="history-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 text-xs sm:text-sm font-medium shadow-2xl transform translate-y-16 opacity-0 transition-all duration-200 pointer-events-none">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-msg">Copied!</span>
+    </div>
+
+    <script>
+        // =========================================
+        // LEGAL & INFO MODAL CONTENT
+        // =========================================
+        const INFO_PAGES = {
+            about: {
+                title: 'About PulseTools AI',
+                body: `
+                    <p>PulseTools AI is a free, privacy-first global hub featuring 22 browser-based micro-tools built for creators, students, developers, and businesses.</p>
+                    <p>Every tool runs instantly on the client side with zero login required—helping you generate hooks, format JSON, craft emails, build SQL queries, and speed up everyday workflows.</p>
+                    <p>Our mission is to keep essential digital utilities fast, accessible, and completely clutter-free on both mobile and desktop.</p>
+                `
+            },
+            privacy: {
+                title: 'Privacy Policy',
+                body: `
+                    <p>Your privacy matters. PulseTools AI processes all tool inputs locally inside your web browser. We do not collect, transmit, or store your text, code, or generated outputs on any external server.</p>
+                    <p>Features like <strong>Pinned Tools</strong> and <strong>Recent History</strong> are saved exclusively in your device's browser <code class="px-1 py-0.5 rounded bg-slate-800 text-cyan-300">localStorage</code> and can be cleared anytime.</p>
+                    <p>Third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads based on prior visits. You can manage or opt out of personalized ads anytime through your browser or Google Ad Settings.</p>
+                `
+            },
+            terms: {
+                title: 'Terms of Service',
+                body: `
+                    <p>PulseTools AI is provided "as is" without warranties of any kind, express or implied.</p>
+                    <p>Users are solely responsible for reviewing, verifying, and editing any generated outputs before publishing or using them for commercial, legal, or production purposes.</p>
+                    <p>Automated scraping, abuse, or attempting to disrupt the platform is strictly prohibited.</p>
+                `
+            },
+            contact: {
+                title: 'Contact & Advertise',
+                body: `
+                    <p>Have a feature request, found a bug, or interested in sponsoring a featured tool slot on PulseTools AI?</p>
+                    <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                        <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Email</p>
+                        <p class="text-sm font-semibold text-indigo-400 select-all">contact@pulsetoolsai.com</p>
+                    </div>
+                    <p class="text-xs text-slate-400">We typically respond to partnership and support inquiries within 24&ndash;48 hours.</p>
+                `
+            }
+        };
+
+        // Open legal/info modal with requested page content
+        function openInfoModal(page) {
+            const data = INFO_PAGES[page];
+            if (!data) return;
+            document.getElementById('info-modal-title').textContent = data.title;
+            document.getElementById('info-modal-body').innerHTML = data.body;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        // Close legal/info modal
+        function closeInfoModal() {
+            const modal = document.getElementById('info-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================
+        // STORAGE KEYS & STATE
+        // =========================================
+        const STORAGE_PINS = 'pulsetools_pins_v2';
+        const STORAGE_HISTORY = 'pulsetools_history_v2';
+
+        // Safely load persisted state from localStorage with fallback
+        function safeReadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        let pinnedIds = safeReadJson(STORAGE_PINS, []);
+        let historyItems = safeReadJson(STORAGE_HISTORY, []);
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let currentToolId = null;
+        let lastPlainOutput = '';
+
+        // =========================================
+        // UTILITIES
+        // =========================================
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        let toastTimer;
+        function showToast(msg = 'Copied to clipboard!') {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('translate-y-16', 'opacity-0');
+            el.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('translate-y-16', 'opacity-0');
+                el.classList.remove('translate-y-0', 'opacity-100');
+            }, 2200);
+        }
+
+        // Copy text using execCommand fallback safe for sandboxed frames
+        function copyText(text, msg = 'Copied to clipboard!') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg);
+            } catch (e) {
+                showToast('Unable to copy');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function savePins() {
+            try {
+                localStorage.setItem(STORAGE_PINS, JSON.stringify(pinnedIds));
+            } catch (err) {
+                // Ignore storage quota errors
+            }
+        }
+
+        function togglePin(id) {
+            if (pinnedIds.includes(id)) {
+                pinnedIds = pinnedIds.filter(x => x !== id);
+                showToast('Removed from Pinned');
+            } else {
+                pinnedIds.unshift(id);
+                showToast('Pinned to top!');
+            }
+            savePins();
+            renderHub();
+            updateWorkspacePinUI();
+        }
+
+        function saveHistory(tool, outputText) {
+            const entry = {
+                id: Date.now(),
+                toolId: tool.id,
+                toolTitle: tool.title,
+                category: tool.category,
+                preview: outputText.slice(0, 140),
+                fullText: outputText,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            historyItems.unshift(entry);
+            historyItems = historyItems.slice(0, 5);
+            try {
+                localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyItems));
+            } catch (err) {
+                // Ignore storage quota errors
+            }
+            renderHistory();
+        }
+
+        const catStyles = {
+            Creators: { iconBg: 'bg-indigo-500/15 text-indigo-400', badge: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/25' },
+            Writing:  { iconBg: 'bg-violet-500/15 text-violet-400', badge: 'bg-violet-500/10 text-violet-300 border-violet-500/25' },
+            Dev:      { iconBg: 'bg-cyan-500/15 text-cyan-400',     badge: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/25' },
+            Business: { iconBg: 'bg-emerald-500/15 text-emerald-400', badge: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25' }
+        };
+
+        // =========================================
+        // 22 FULLY FUNCTIONAL CLIENT-SIDE TOOLS
+        // =========================================
+        const TOOLS = [
+            // --- CREATORS (6) ---
+            {
+                id: 'viral-title', category: 'Creators', icon: 'sparkles', title: 'Viral Title & Hook',
+                desc: 'Generate 5 scroll-stopping hooks for YouTube, Reels, or Blogs.',
+                submitLabel: 'Generate Hooks',
+                fields: [
+                    { name: 'topic', label: 'Topic / Niche', type: 'text', placeholder: 'e.g., AI Tools for Students', default: 'AI Productivity Tips' },
+                    { name: 'platform', label: 'Platform', type: 'select', options: ['YouTube', 'Reels', 'Blog'] },
+                    { name: 'tone', label: 'Tone', type: 'select', options: ['Curiosity', 'Urgency', 'Educational', 'Bold'] }
+                ],
+                run: (v) => {
+                    const t = v.topic || 'AI Productivity';
+                    const sets = {
+                        Curiosity: [
+                            `Nobody talks about this secret to ${t} (Wait for #3)`,
+                            `I tried ${t} for 30 days—here is what actually happened`,
+                            `Why 90% of beginners fail at ${t} (and the easy fix)`,
+                            `Stop doing ${t} the old way! Try this instead`,
+                            `The untold truth about ${t} that changes everything`
+                        ],
+                        Urgency: [
+                            `Stop scrolling! You need to know this about ${t} today`,
+                            `Do NOT start ${t} until you see these 3 mistakes`,
+                            `You're losing time on ${t} every day—fix it right now`,
+                            `Before 2027 hits: your action plan for ${t}`,
+                            `Last chance to master ${t} before everyone else does`
+                        ],
+                        Educational: [
+                            `${t} explained in 30 seconds (no fluff)`,
+                            `3 simple steps to master ${t} as a beginner`,
+                            `The ultimate cheat sheet for ${t}`,
+                            `How ${t} actually works—broken down simply`,
+                            `Save this! 5 proven frameworks for ${t}`
+                        ],
+                        Bold: [
+                            `Unpopular opinion: Most advice on ${t} is completely wrong`,
+                            `Forget everything you heard about ${t}`,
+                            `Why ${t} is easier than experts want you to believe`,
+                            `Hard truth about ${t} nobody wants to admit`,
+                            `Master ${t} or get left behind—here's how`
+                        ]
+                    };
+                    const lines = (sets[v.tone] || sets.Curiosity).map((h, i) => `${i + 1}. ${h}`);
+                    return { text: lines.join('\n\n'), meta: `${v.platform} • ${v.tone}` };
+                }
+            },
+            {
+                id: 'hashtag-gen', category: 'Creators', icon: 'hash', title: 'Hashtag Generator',
+                desc: 'Create balanced Trending, Niche, and Community hashtag sets.',
+                submitLabel: 'Generate Hashtags',
+                fields: [
+                    { name: 'topic', label: 'Topic', type: 'text', placeholder: 'e.g., Fitness Coaching', default: 'Web Development' },
+                    { name: 'niche', label: 'Niche / Industry', type: 'text', placeholder: 'e.g., Tech, Health, Travel', default: 'Tech' },
+                    { name: 'count', label: 'Tag Count', type: 'select', options: ['9', '15', '21'] }
+                ],
+                run: (v) => {
+                    const count = parseInt(v.count, 10) || 15;
+                    const base = (v.topic || 'creator').toLowerCase().replace(/[^a-z0-9]/g, '') || 'creator';
+                    const n = (v.niche || 'digital').toLowerCase().replace(/[^a-z0-9]/g, '') || 'digital';
+                    const per = Math.floor(count / 3);
+                    const trending = ['#Viral', '#Trending', '#ExplorePage', '#ForYou', '#DailyTips', '#MustWatch', '#Growth'].slice(0, per);
+                    const nicheTags = [`#${base}`, `#${base}Tips`, `#${n}`, `#${n}Tips`, `#Learn${base.charAt(0).toUpperCase() + base.slice(1)}`, `#${base}Guide`, `#${n}Hacks`].slice(0, per);
+                    const community = ['#CreatorCommunity', '#BuildInPublic', '#DailyLearning', '#NextLevel', '#ShareKnowledge', '#Mindset', '#LevelUp'].slice(0, count - trending.length - nicheTags.length);
+                    const all = [...trending, ...nicheTags, ...community];
+                    return {
+                        text: `Trending:\n${trending.join(' ')}\n\nNiche:\n${nicheTags.join(' ')}\n\nCommunity:\n${community.join(' ')}\n\nAll-in-One Copy:\n${all.join(' ')}`,
+                        meta: `${all.length} tags`
+                    };
+                }
+            },
+            {
+                id: 'video-script', category: 'Creators', icon: 'video', title: 'Video Script / Hook Builder',
+                desc: 'Generate 30s or 60s Reels/Shorts scripts with Visual Cues & CTA.',
+                submitLabel: 'Build Script',
+                fields: [
+                    { name: 'topic', label: 'Video Topic', type: 'text', placeholder: 'e.g., 3 Free AI Tools That Save 5 Hours', default: '3 Free AI Tools That Save Time' },
+                    { name: 'duration', label: 'Duration', type: 'select', options: ['30s', '60s'] },
+                    { name: 'style', label: 'Style', type: 'select', options: ['Fast & Punchy', 'Storytelling', 'Tutorial'] }
+                ],
+                run: (v) => {
+                    const is60 = v.duration === '60s';
+                    const text =
+`[DURATION: ${v.duration} | STYLE: ${v.style}]
+
+🎬 HOOK (0–3s)
+Audio: "Stop wasting hours on ${v.topic}! Watch this."
+Visual: Close-up face shot, bold pop-up text with ${v.topic}, quick zoom-in.
+
+📌 BODY (${is60 ? '4–50s' : '4–24s'})
+• Step 1: Show the common mistake people make with ${v.topic}.
+  Visual: Split-screen or red X overlay on screen.
+• Step 2: Reveal the faster, smarter way to handle ${v.topic}.
+  Visual: Screen recording with smooth highlight arrows.${is60 ? `\n• Step 3: Share a quick real-world example proving it works.\n  Visual: Before vs After comparison slide.` : ''}
+
+🚀 CALL TO ACTION (${is60 ? '51–60s' : '25–30s'})
+Audio: "Save this video so you don't forget, and comment 'GUIDE' for the full checklist!"
+Visual: Point toward comment/save button with animated arrow.`;
+                    return { text, meta: `${v.duration} • ${v.style}` };
+                }
+            },
+            {
+                id: 'bio-caption', category: 'Creators', icon: 'user-circle', title: 'Bio & Caption Generator',
+                desc: 'Craft punchy bios and captions for Instagram, X, or LinkedIn.',
+                submitLabel: 'Generate Bios',
+                fields: [
+                    { name: 'role', label: 'Role / Niche', type: 'text', placeholder: 'e.g., Frontend Dev & Indie Hacker', default: 'Digital Creator & Tech Builder' },
+                    { name: 'platform', label: 'Platform', type: 'select', options: ['Instagram', 'X', 'LinkedIn'] },
+                    { name: 'vibe', label: 'Vibe', type: 'select', options: ['Minimalist', 'Witty', 'Professional', 'Bold'] }
+                ],
+                run: (v) => {
+                    const text =
+`Option 1 (${v.vibe}):
+${v.role} 🚀 Turning complex ideas into simple daily wins.
+👇 Explore my latest projects & tools.
+
+Option 2 (${v.platform} Ready):
+Helping people level up through ${v.role}.
+💡 Practical tips • ⚡ Fast workflows • 🌍 Global mindset
+
+Option 3 (Short & Punchy):
+${v.role} | Building in public, sharing what works, skipping the fluff.`;
+                    return { text, meta: `${v.platform} • ${v.vibe}` };
+                }
+            },
+            {
+                id: 'thumbnail-idea', category: 'Creators', icon: 'layout-template', title: 'Thumbnail Text & Idea',
+                desc: 'Short high-CTR thumbnail text and visual layout concepts.',
+                submitLabel: 'Generate Ideas',
+                fields: [
+                    { name: 'topic', label: 'Video Topic', type: 'text', placeholder: 'e.g., Switching to Mac vs Windows', default: 'I Built an App in 1 Hour' },
+                    { name: 'emotion', label: 'Emotion / Angle', type: 'select', options: ['Shock', 'Curiosity', 'Result', 'Comparison'] }
+                ],
+                run: (v) => {
+                    const text =
+`🔥 Short Punchy Text (2–4 words):
+1. "IT ACTUALLY WORKED"
+2. "DON'T DO THIS"
+3. "GAME CHANGER"
+4. "BEFORE vs AFTER"
+
+🎨 Visual Layout Concept (${v.emotion}):
+• Left Side: Clean subject portrait showing ${v.emotion.toLowerCase()} expression with bright rim light.
+• Right Side: High-contrast object/screen related to "${v.topic}".
+• Colors: Dark slate background with bright yellow/cyan accent arrow pointing to the main focal point.
+• Typography: Extra-bold sans-serif text, thick subtle drop shadow, max 3 words.`;
+                    return { text, meta: `${v.emotion} angle` };
+                }
+            },
+            {
+                id: 'blog-outline', category: 'Creators', icon: 'file-text', title: 'Blog Outline Generator',
+                desc: 'SEO-structured H1/H2/H3 outline for any keyword or audience.',
+                submitLabel: 'Generate Outline',
+                fields: [
+                    { name: 'keyword', label: 'Target Keyword / Topic', type: 'text', placeholder: 'e.g., Best AI Tools for Productivity', default: 'Remote Work Productivity' },
+                    { name: 'audience', label: 'Target Audience', type: 'text', placeholder: 'e.g., Freelancers, Beginners', default: 'Beginners & Freelancers' }
+                ],
+                run: (v) => {
+                    const k = v.keyword || 'Your Topic';
+                    const text =
+`H1: The Complete Guide to ${k} for ${v.audience}
+
+H2: Introduction
+  H3: Why ${k} Matters Right Now
+  H3: What You Will Learn in This Guide
+
+H2: Core Fundamentals of ${k}
+  H3: Common Myths vs Reality
+  H3: Tools & Setup You Actually Need
+
+H2: Step-by-Step Playbook
+  H3: Step 1 — Plan Your Workflow
+  H3: Step 2 — Execute With Smart Automation
+  H3: Step 3 — Measure & Optimize Results
+
+H2: Common Mistakes ${v.audience} Make
+  H3: Overcomplicating the Process
+  H3: Ignoring Consistency
+
+H2: Frequently Asked Questions (FAQ)
+H2: Final Thoughts & Next Action Step`;
+                    return { text, meta: 'SEO Structure' };
+                }
+            },
+
+            // --- WRITING (6) ---
+            {
+                id: 'text-summarizer', category: 'Writing', icon: 'align-left', title: 'Summarizer & Rewriter',
+                desc: 'Turn long text into crisp bullets, concise notes, or pro copy.',
+                submitLabel: 'Process Text',
+                fields: [
+                    { name: 'text', label: 'Input Text', type: 'textarea', placeholder: 'Paste your paragraph or article here...', default: 'Building consistent habits takes time and patience. Most people quit early because they try to change everything at once. Instead, start small, track your daily progress, and focus on systems rather than just goals.' },
+                    { name: 'mode', label: 'Mode', type: 'select', options: ['Bullet Summary', 'Concise', 'Professional'] }
+                ],
+                run: (v) => {
+                    const raw = (v.text || '').trim();
+                    if (!raw) return { text: 'Please paste some text to process.', meta: 'No input' };
+                    const sentences = raw.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+                    let out = '';
+                    if (v.mode === 'Bullet Summary') {
+                        out = sentences.slice(0, 5).map(s => `• ${s}`).join('\n');
+                    } else if (v.mode === 'Concise') {
+                        out = sentences.slice(0, 2).join(' ');
+                    } else {
+                        out = raw.replace(/\bgonna\b/gi, 'going to').replace(/\bwanna\b/gi, 'want to').replace(/\bbig\b/gi, 'significant').replace(/\bgood\b/gi, 'effective').replace(/\bhelp\b/gi, 'assist');
+                        out = out.charAt(0).toUpperCase() + out.slice(1);
+                    }
+                    const w1 = raw.split(/\s+/).length;
+                    const w2 = out.split(/\s+/).length;
+                    return { text: out, meta: `${w1} → ${w2} words` };
+                }
+            },
+            {
+                id: 'email-writer', category: 'Writing', icon: 'mail', title: 'Email Writer',
+                desc: 'Ready-to-send emails with Subject Line, Body, CTA, and Sign-off.',
+                submitLabel: 'Write Email',
+                fields: [
+                    { name: 'recipient', label: 'Recipient', type: 'text', placeholder: 'e.g., Alex (Product Lead)', default: 'Alex' },
+                    { name: 'purpose', label: 'Purpose / Goal', type: 'text', placeholder: 'e.g., Schedule a quick project sync', default: 'Schedule a quick project sync' },
+                    { name: 'tone', label: 'Tone', type: 'select', options: ['Formal', 'Friendly', 'Follow-up'] }
+                ],
+                run: (v) => {
+                    const r = v.recipient || 'Team';
+                    const p = v.purpose || 'our upcoming project';
+                    const map = {
+                        Formal: { sub: `Regarding: ${p}`, open: `I hope this email finds you well. I am writing regarding ${p}.`, cta: `Please let me know your availability for a brief call this week.`, sign: `Best regards,\n[Your Name]` },
+                        Friendly: { sub: `Quick note about ${p}!`, open: `Hope you're having a great week! Wanted to reach out quickly about ${p}.`, cta: `Let me know what time works best for you—looking forward to chatting!`, sign: `Cheers,\n[Your Name]` },
+                        'Follow-up': { sub: `Following up: ${p}`, open: `I wanted to gently follow up on my previous note about ${p}.`, cta: `Just checking in to see if you need any additional details from my side.`, sign: `Warm regards,\n[Your Name]` }
+                    };
+                    const t = map[v.tone];
+                    return { text: `Subject: ${t.sub}\n\nHi ${r},\n\n${t.open}\n\n${t.cta}\n\n${t.sign}`, meta: v.tone };
+                }
+            },
+            {
+                id: 'grammar-fixer', category: 'Writing', icon: 'spell-check', title: 'Grammar & Tone Fixer',
+                desc: 'Clean spacing, capitalization, and filler words with tone polish.',
+                submitLabel: 'Fix & Polish',
+                fields: [
+                    { name: 'text', label: 'Rough Text', type: 'textarea', placeholder: 'e.g., umm hi i just wanted to basically ask if u can send the report asap', default: 'umm hi i just wanted to basically ask if u can send the report asap' },
+                    { name: 'tone', label: 'Target Tone', type: 'select', options: ['Polished', 'Casual', 'Executive'] }
+                ],
+                run: (v) => {
+                    let s = (v.text || '').replace(/\s+/g, ' ').trim();
+                    if (!s) return { text: 'Enter some text to clean up.', meta: 'No input' };
+                    s = s.replace(/\b(umm|uhh|basically|actually|just wanted to)\b/gi, '')
+                         .replace(/\bu\b/gi, 'you')
+                         .replace(/\br\b/gi, 'are')
+                         .replace(/\bi\b/g, 'I')
+                         .replace(/\basap\b/gi, 'as soon as possible')
+                         .replace(/\s+/g, ' ').trim();
+                    s = s.charAt(0).toUpperCase() + s.slice(1);
+                    if (!/[.!?]$/.test(s)) s += '.';
+                    if (v.tone === 'Executive') s = `Update: ${s} Please confirm once complete.`;
+                    if (v.tone === 'Casual') s = `Hey! ${s} Thanks!`;
+                    return { text: s, meta: `${v.tone} tone` };
+                }
+            },
+            {
+                id: 'meeting-notes', category: 'Writing', icon: 'check-square', title: 'Meeting Notes to Actions',
+                desc: 'Convert messy meeting notes into prioritized action checklists.',
+                submitLabel: 'Extract Action Items',
+                fields: [
+                    { name: 'notes', label: 'Meeting Notes', type: 'textarea', placeholder: 'Paste raw notes, bullets, or chat recap...', default: 'Rahul needs to finish the landing page by Friday.\nSarah will review the pricing copy tomorrow.\nSchedule user testing session next week.\nUpdate analytics dashboard metrics.' }
+                ],
+                run: (v) => {
+                    const lines = (v.notes || '').split(/\n|\./).map(l => l.trim()).filter(l => l.length > 4);
+                    if (!lines.length) return { text: 'Please paste some meeting notes.', meta: 'No input' };
+                    const items = lines.map(l => {
+                        const prio = /asap|urgent|friday|tomorrow|today/i.test(l) ? 'HIGH' : 'NORMAL';
+                        const ownerMatch = l.match(/^([A-Z][a-z]+)\b/);
+                        const owner = ownerMatch ? ownerMatch[1] : 'Team';
+                        return `[ ] (${prio}) [${owner}] — ${l}`;
+                    });
+                    return { text: `ACTION ITEMS CHECKLIST\n\n${items.join('\n')}`, meta: `${items.length} tasks` };
+                }
+            },
+            {
+                id: 'resume-bullet', category: 'Writing', icon: 'award', title: 'Resume Bullet Enhancer',
+                desc: 'Turn basic job duties into strong, results-driven resume lines.',
+                submitLabel: 'Enhance Bullets',
+                fields: [
+                    { name: 'duty', label: 'Job Duty / Task', type: 'text', placeholder: 'e.g., Managed social media accounts and posted content', default: 'Managed social media accounts and posted content' },
+                    { name: 'metric', label: 'Metric / Impact (Optional)', type: 'text', placeholder: 'e.g., grew followers by 40% in 3 months', default: 'grew engagement by 40%' }
+                ],
+                run: (v) => {
+                    const d = (v.duty || 'led project initiatives').replace(/\.$/, '');
+                    const m = v.metric ? `, achieving ${v.metric}` : ', driving measurable operational efficiency';
+                    const text =
+`Option 1 (Action-Led):
+• Spearheaded initiatives where I ${d.toLowerCase()}${m}.
+
+Option 2 (Impact-Focused):
+• Optimized core workflows by consistently executing ${d.toLowerCase()}${m}.
+
+Option 3 (Executive Concise):
+• Delivered high-value results: ${d}${m}.`;
+                    return { text, meta: '3 ATS-ready options' };
+                }
+            },
+            {
+                id: 'study-quiz', category: 'Writing', icon: 'graduation-cap', title: 'Study Quiz / Flashcards',
+                desc: 'Generate quick Q&A flashcards and MCQs from any topic or text.',
+                submitLabel: 'Create Flashcards',
+                fields: [
+                    { name: 'topic', label: 'Topic or Study Text', type: 'textarea', placeholder: 'e.g., Photosynthesis, HTTP Status Codes, or paste notes...', default: 'HTTP Status Codes: 200 OK, 404 Not Found, 500 Server Error' }
+                ],
+                run: (v) => {
+                    const t = (v.topic || 'Core Concept').trim().slice(0, 60);
+                    const text =
+`📚 FLASHCARDS (${t})
+
+Card 1
+Q: What is the primary goal of ${t}?
+A: To organize, process, or explain the core mechanism clearly and efficiently.
+
+Card 2
+Q: What is a common mistake learners make with ${t}?
+A: Memorizing definitions without practicing real-world examples.
+
+📝 QUICK MCQ
+1. Which approach helps retain "${t}" best?
+   A) Passive reading only
+   B) Active recall + applying examples ✅
+   C) Skipping review sessions`;
+                    return { text, meta: '2 Cards + 1 MCQ' };
+                }
+            },
+
+            // --- DEV (5) ---
+            {
+                id: 'code-explainer', category: 'Dev', icon: 'code-2', title: 'Code Explainer',
+                desc: 'Line-by-line plain English breakdown & complexity notes.',
+                submitLabel: 'Explain Code',
+                fields: [
+                    { name: 'language', label: 'Language', type: 'select', options: ['Auto-Detect', 'JavaScript', 'Python', 'SQL', 'HTML/CSS'] },
+                    { name: 'code', label: 'Code Snippet', type: 'textarea', placeholder: 'Paste code snippet here...', default: 'function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3));' }
+                ],
+                run: (v) => {
+                    const code = (v.code || '').trim();
+                    if (!code) return { text: 'Paste a code snippet to explain.', meta: 'No code' };
+                    const lines = code.split('\n').filter(l => l.trim());
+                    const explain = lines.map((l, i) => {
+                        const t = l.trim();
+                        let note = 'Executes a statement or expression.';
+                        if (/^(\/\/|#)/.test(t)) note = 'Comment explaining code intent.';
+                        else if (/\b(def |function |=>)/.test(t)) note = 'Defines a reusable function.';
+                        else if (/\b(for |while |map\(|forEach)/.test(t)) note = 'Loop iterating over elements.';
+                        else if (/\b(if|elif|else|switch)\b/.test(t)) note = 'Conditional logic branch.';
+                        else if (/\breturn\b/.test(t)) note = 'Returns result to caller.';
+                        else if (/\b(console\.log|print\()/.test(t)) note = 'Logs output to console.';
+                        else if (/\b(SELECT|FROM|WHERE)\b/i.test(t)) note = 'SQL query clause.';
+                        return `L${i + 1}: ${t}\n   ↳ ${note}`;
+                    }).join('\n\n');
+                    const hasLoop = /\b(for |while )/.test(code);
+                    const complexity = hasLoop ? 'Estimated Time: O(n) (contains loop)' : 'Estimated Time: O(1) (constant flow)';
+                    return { text: `Language: ${v.language}\n${complexity}\n\n${explain}`, meta: `${lines.length} lines` };
+                }
+            },
+            {
+                id: 'json-formatter', category: 'Dev', icon: 'braces', title: 'JSON Formatter & Validator',
+                desc: 'Prettify, minify, or strictly validate JSON with clear errors.',
+                submitLabel: 'Run JSON Tool',
+                fields: [
+                    { name: 'action', label: 'Action', type: 'select', options: ['Prettify', 'Minify', 'Validate'] },
+                    { name: 'json', label: 'JSON Input', type: 'textarea', placeholder: '{"name":"PulseTools","tools":22}', default: '{"name":"PulseTools","version":2,"live":true,"tools":22}' }
+                ],
+                run: (v) => {
+                    try {
+                        const parsed = JSON.parse(v.json);
+                        if (v.action === 'Minify') return { text: JSON.stringify(parsed), meta: 'Valid • Minified' };
+                        if (v.action === 'Validate') return { text: `✅ Valid JSON!\nTop-level type: ${Array.isArray(parsed) ? 'Array' : typeof parsed}\nKeys/Length: ${Array.isArray(parsed) ? parsed.length : Object.keys(parsed).length}`, meta: 'Valid JSON' };
+                        return { text: JSON.stringify(parsed, null, 2), meta: 'Valid • Prettified' };
+                    } catch (err) {
+                        return { text: `❌ Invalid JSON Error:\n${err.message}`, meta: 'Syntax Error' };
+                    }
+                }
+            },
+            {
+                id: 'regex-helper', category: 'Dev', icon: 'regex', title: 'Regex Generator & Tester',
+                desc: 'Common regex patterns with plain explanations & live tester.',
+                submitLabel: 'Generate Regex',
+                fields: [
+                    { name: 'pattern', label: 'Choose Pattern', type: 'select', options: ['Email Address', 'URL (HTTP/HTTPS)', 'Phone (10 digits)', 'Strong Password', 'Hex Color'] }
+                ],
+                run: (v) => {
+                    const dict = {
+                        'Email Address': { re: '^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$', note: 'Matches standard local@domain.tld email formats.' },
+                        'URL (HTTP/HTTPS)': { re: '^https?:\\/\\/[\\w.-]+(?:\\.[\\w.-]+)+[/#?]?.*$', note: 'Matches http:// or https:// web URLs.' },
+                        'Phone (10 digits)': { re: '^\\d{10}$', note: 'Matches exactly 10 numeric digits.' },
+                        'Strong Password': { re: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$', note: 'Min 8 chars with upper, lower, and digit.' },
+                        'Hex Color': { re: '^#?([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$', note: 'Matches 3-digit or 6-digit hex color codes.' }
+                    };
+                    const picked = dict[v.pattern];
+                    return {
+                        text: `Pattern: /${picked.re}/\nExplanation: ${picked.note}`,
+                        meta: v.pattern,
+                        extraHtml: `
+                            <div class="mt-4 p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+                                <label class="block text-xs font-semibold text-cyan-400 uppercase tracking-wider">Live Test Input</label>
+                                <input id="regex-live-input" type="text" placeholder="Type text to test against /${escapeHtml(picked.re)}/..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                                <p id="regex-live-status" class="text-xs text-slate-400">Waiting for input...</p>
+                            </div>`,
+                        afterRender: () => {
+                            const inp = document.getElementById('regex-live-input');
+                            const st = document.getElementById('regex-live-status');
+                            const reObj = new RegExp(picked.re);
+                            inp.addEventListener('input', () => {
+                                if (!inp.value) { st.textContent = 'Waiting for input...'; st.className = 'text-xs text-slate-400'; return; }
+                                if (reObj.test(inp.value)) { st.textContent = '✅ Match found!'; st.className = 'text-xs text-emerald-400 font-medium'; }
+                                else { st.textContent = '❌ Does not match pattern.'; st.className = 'text-xs text-rose-400 font-medium'; }
+                            });
+                        }
+                    };
+                }
+            },
+            {
+                id: 'sql-builder', category: 'Dev', icon: 'database', title: 'SQL Query Builder',
+                desc: 'Generate clean SELECT, INSERT, UPDATE, or DELETE SQL queries.',
+                submitLabel: 'Build SQL Query',
+                fields: [
+                    { name: 'action', label: 'Action', type: 'select', options: ['SELECT', 'INSERT', 'UPDATE', 'DELETE'] },
+                    { name: 'table', label: 'Table Name', type: 'text', placeholder: 'e.g., users', default: 'users' },
+                    { name: 'columns', label: 'Columns (comma-separated)', type: 'text', placeholder: 'e.g., id, name, email', default: 'id, name, email' },
+                    { name: 'where', label: 'WHERE Condition (optional)', type: 'text', placeholder: "e.g., status = 'active'", default: "status = 'active'" },
+                    { name: 'limit', label: 'LIMIT (optional)', type: 'text', placeholder: 'e.g., 25', default: '25' }
+                ],
+                run: (v) => {
+                    const tbl = (v.table || 'users').trim();
+                    const cols = (v.columns || '*').trim();
+                    const where = v.where ? `\nWHERE ${v.where.trim()}` : '';
+                    const limit = v.limit ? `\nLIMIT ${v.limit.trim()}` : '';
+                    let sql = '';
+                    if (v.action === 'SELECT') sql = `SELECT ${cols}\nFROM ${tbl}${where}${limit};`;
+                    else if (v.action === 'INSERT') {
+                        const vals = cols.split(',').map(() => '?').join(', ');
+                        sql = `INSERT INTO ${tbl} (${cols})\nVALUES (${vals});`;
+                    } else if (v.action === 'UPDATE') {
+                        const sets = cols.split(',').map(c => `${c.trim()} = ?`).join(', ');
+                        sql = `UPDATE ${tbl}\nSET ${sets}${where};`;
+                    } else {
+                        sql = `DELETE FROM ${tbl}${where};`;
+                    }
+                    return { text: sql, meta: v.action };
+                }
+            },
+            {
+                id: 'dummy-data', category: 'Dev', icon: 'table', title: 'Dummy Data Generator',
+                desc: 'Generate realistic test records in JSON or CSV format.',
+                submitLabel: 'Generate Data',
+                fields: [
+                    { name: 'count', label: 'Record Count (1–20)', type: 'number', min: 1, max: 20, default: '5' },
+                    { name: 'format', label: 'Format', type: 'select', options: ['JSON', 'CSV'] }
+                ],
+                run: (v) => {
+                    const n = Math.min(20, Math.max(1, parseInt(v.count, 10) || 5));
+                    const names = ['Aarav Sharma', 'Maya Patel', 'Liam Chen', 'Sofia Garcia', 'Noah Kim', 'Emma Wilson', 'Rohan Verma', 'Olivia Brown'];
+                    const roles = ['Developer', 'Designer', 'PM', 'Marketer', 'Analyst'];
+                    const cities = ['Amritsar', 'London', 'New York', 'Singapore', 'Toronto', 'Berlin'];
+                    const rows = Array.from({ length: n }, (_, i) => {
+                        const name = names[i % names.length];
+                        const email = name.toLowerCase().replace(/\s+/g, '.') + (i + 1) + '@example.com';
+                        return { id: i + 1, name, email, role: roles[i % roles.length], city: cities[i % cities.length] };
+                    });
+                    if (v.format === 'CSV') {
+                        const header = 'id,name,email,role,city';
+                        const body = rows.map(r => `${r.id},"${r.name}",${r.email},${r.role},${r.city}`).join('\n');
+                        return { text: `${header}\n${body}`, meta: `${n} rows • CSV` };
+                    }
+                    return { text: JSON.stringify(rows, null, 2), meta: `${n} records • JSON` };
+                }
+            },
+
+            // --- BUSINESS (5) ---
+            {
+                id: 'image-prompt', category: 'Business', icon: 'image', title: 'AI Image Prompt Builder',
+                desc: 'Create production-ready prompts for Midjourney, Flux, & SDXL.',
+                submitLabel: 'Build Prompt',
+                fields: [
+                    { name: 'subject', label: 'Subject / Scene', type: 'text', placeholder: 'e.g., Futuristic coffee shop on Mars', default: 'Minimalist modern workspace at sunset' },
+                    { name: 'style', label: 'Art Style', type: 'select', options: ['Photorealistic', 'Cyberpunk', '3D Pixar', 'Anime'] },
+                    { name: 'lighting', label: 'Lighting', type: 'select', options: ['Cinematic', 'Golden Hour', 'Studio'] },
+                    { name: 'ratio', label: 'Aspect Ratio', type: 'select', options: ['16:9', '9:16', '1:1'] }
+                ],
+                run: (v) => {
+                    const styles = {
+                        Photorealistic: 'ultra-detailed 35mm DSLR photography, sharp focus, 8k resolution',
+                        Cyberpunk: 'neon cyberpunk aesthetic, glowing reflections, synthwave palette',
+                        '3D Pixar': '3D Pixar style render, soft global illumination, vibrant colors',
+                        Anime: 'modern high-budget anime art, crisp cel shading, vivid sky'
+                    };
+                    const lights = {
+                        Cinematic: 'dramatic cinematic lighting, volumetric depth, rich contrast',
+                        'Golden Hour': 'warm golden hour sunlight, soft lens flare, amber glow',
+                        Studio: 'balanced softbox studio lighting, crisp highlights'
+                    };
+                    const prompt = `${v.subject || 'Modern futuristic workspace'}, ${styles[v.style]}, ${lights[v.lighting]}, masterpiece composition --ar ${v.ratio} --v 6.1`;
+                    return { text: prompt, meta: `${v.style} • ${v.ratio}` };
+                }
+            },
+            {
+                id: 'product-desc', category: 'Business', icon: 'shopping-bag', title: 'Product Description Writer',
+                desc: 'Persuasive e-commerce headline, bullets, and sales copy.',
+                submitLabel: 'Write Description',
+                fields: [
+                    { name: 'name', label: 'Product Name', type: 'text', placeholder: 'e.g., Ergonomic Desk Lamp Pro', default: 'Smart LED Desk Lamp' },
+                    { name: 'features', label: 'Key Features', type: 'text', placeholder: 'e.g., Auto-dimming, USB-C, eye-care mode', default: 'Auto-dimming, Eye-care LED, USB-C charging' },
+                    { name: 'audience', label: 'Target Audience', type: 'text', placeholder: 'e.g., Remote workers & students', default: 'Remote workers & students' }
+                ],
+                run: (v) => {
+                    const feats = (v.features || 'Premium build, Easy setup').split(',').map(f => `• ${f.trim()}`).join('\n');
+                    const text =
+`✨ ${v.name || 'Premium Product'} — Built for ${v.audience || 'Everyday Excellence'}
+
+Upgrade your daily routine with ${v.name}. Designed specifically for ${v.audience}, it combines modern design with reliable performance so you can focus on what matters most.
+
+Key Highlights:
+${feats}
+
+Why You'll Love It:
+Fast to set up, effortless to use, and crafted to last. Order today and experience the difference!`;
+                    return { text, meta: 'E-commerce Ready' };
+                }
+            },
+            {
+                id: 'cold-dm', category: 'Business', icon: 'send', title: 'Cold DM / Outreach Pitch',
+                desc: 'Short, high-reply outreach DM plus a polite follow-up.',
+                submitLabel: 'Generate DM',
+                fields: [
+                    { name: 'role', label: 'Prospect Role', type: 'text', placeholder: 'e.g., Agency Founder, YouTuber', default: 'SaaS Founder' },
+                    { name: 'offer', label: 'Your Offer', type: 'text', placeholder: 'e.g., Fast landing page redesign', default: 'High-converting landing page redesign' },
+                    { name: 'goal', label: 'Goal', type: 'select', options: ['Book a 10-min call', 'Share free sample', 'Start a conversation'] }
+                ],
+                run: (v) => {
+                    const text =
+`📩 INITIAL DM
+Hey [Name] — love what you're building as a ${v.role}.
+Quick question: are you open to a ${v.offer}?
+Would love to ${v.goal.toLowerCase()} if it's on your radar this week!
+
+🔁 FOLLOW-UP (3 days later)
+Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pressure—should I send over a quick idea?`;
+                    return { text, meta: v.goal };
+                }
+            },
+            {
+                id: 'utm-builder', category: 'Business', icon: 'link', title: 'UTM Link Builder',
+                desc: 'Build clean, URL-encoded marketing campaign tracking links.',
+                submitLabel: 'Build UTM URL',
+                fields: [
+                    { name: 'url', label: 'Base Website URL', type: 'text', placeholder: 'https://example.com/pricing', default: 'https://pulsetoolsai.com' },
+                    { name: 'source', label: 'utm_source', type: 'text', placeholder: 'e.g., youtube, newsletter', default: 'youtube' },
+                    { name: 'medium', label: 'utm_medium', type: 'text', placeholder: 'e.g., social, email, cpc', default: 'social' },
+                    { name: 'campaign', label: 'utm_campaign', type: 'text', placeholder: 'e.g., launch_2026', default: 'launch_2026' },
+                    { name: 'content', label: 'utm_content (optional)', type: 'text', placeholder: 'e.g., bio_link', default: '' }
+                ],
+                run: (v) => {
+                    try {
+                        const u = new URL((v.url || 'https://example.com').trim());
+                        if (v.source) u.searchParams.set('utm_source', v.source.trim());
+                        if (v.medium) u.searchParams.set('utm_medium', v.medium.trim());
+                        if (v.campaign) u.searchParams.set('utm_campaign', v.campaign.trim());
+                        if (v.content) u.searchParams.set('utm_content', v.content.trim());
+                        return { text: u.toString(), meta: 'Valid Encoded URL' };
+                    } catch (e) {
+                        return { text: '❌ Invalid Base URL. Please include https:// (e.g., https://example.com)', meta: 'Error' };
+                    }
+                }
+            },
+            {
+                id: 'password-gen', category: 'Business', icon: 'key-round', title: 'Password & API Key Gen',
+                desc: 'Secure crypto.getRandomValues generator with strength meter.',
+                submitLabel: 'Generate Secret',
+                fields: [
+                    { name: 'mode', label: 'Mode', type: 'select', options: ['Password', 'API Key', 'Passphrase'] },
+                    { name: 'length', label: 'Length (8–64)', type: 'range', min: 8, max: 64, default: '20' },
+                    { name: 'upper', label: 'Include Uppercase (A-Z)', type: 'checkbox', default: true },
+                    { name: 'numbers', label: 'Include Numbers (0-9)', type: 'checkbox', default: true },
+                    { name: 'symbols', label: 'Include Symbols (!@#$)', type: 'checkbox', default: true }
+                ],
+                run: (v) => {
+                    const len = Math.min(64, Math.max(8, parseInt(v.length, 10) || 20));
+                    if (v.mode === 'Passphrase') {
+                        const words = ['pulse', 'orbit', 'nova', 'cyber', 'cloud', 'prism', 'spark', 'atlas', 'vector', 'pixel', 'lunar', 'zenith'];
+                        const arr = new Uint32Array(4);
+                        crypto.getRandomValues(arr);
+                        const phrase = Array.from(arr, x => words[x % words.length]).join('-') + '-' + (arr[0] % 90 + 10);
+                        return { text: phrase, meta: 'Strength: Strong' };
+                    }
+                    let charset = 'abcdefghijklmnopqrstuvwxyz';
+                    if (v.upper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                    if (v.numbers) charset += '0123456789';
+                    if (v.symbols && v.mode === 'Password') charset += '!@#$%^&*()-_=+[]{}';
+                    const buf = new Uint32Array(len);
+                    crypto.getRandomValues(buf);
+                    let out = Array.from(buf, x => charset[x % charset.length]).join('');
+                    if (v.mode === 'API Key') out = `pk_live_${out}`;
+                    const strength = len >= 20 ? 'Very Strong' : len >= 14 ? 'Strong' : 'Moderate';
+                    return { text: out, meta: `${len} chars • ${strength}` };
+                }
+            }
+        ];
+
+        // =========================================
+        // HUB RENDERING (SEARCH + FILTER + PIN)
+        // =========================================
+        function createToolCardHtml(tool) {
+            const isPinned = pinnedIds.includes(tool.id);
+            const st = catStyles[tool.category];
+            return `
+                <div class="group relative p-5 rounded-2xl glass border border-slate-800/90 hover:border-indigo-500/50 hover:bg-slate-900/90 transition-all shadow-lg flex flex-col cursor-pointer" data-card-id="${tool.id}">
+                    <div class="flex items-start justify-between gap-2 mb-3.5">
+                        <div class="w-10 h-10 rounded-xl ${st.iconBg} flex items-center justify-center group-hover:scale-105 transition">
+                            <i data-lucide="${tool.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${st.badge}">${tool.category}</span>
+                            <button type="button" class="pin-card-btn p-1.5 rounded-lg border transition ${isPinned ? 'bg-amber-500/15 border-amber-500/40 text-amber-400' : 'bg-slate-950/60 border-slate-800 text-slate-500 hover:text-amber-300'}" data-pin-id="${tool.id}" title="${isPinned ? 'Unpin tool' : 'Pin tool'}">
+                                <i data-lucide="star" class="w-3.5 h-3.5 ${isPinned ? 'fill-amber-400' : ''}"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-semibold text-white group-hover:text-indigo-300 transition">${escapeHtml(tool.title)}</h3>
+                    <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(tool.desc)}</p>
+                </div>
+            `;
+        }
+
+        function attachCardListeners(container) {
+            container.querySelectorAll('[data-card-id]').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.pin-card-btn')) return;
+                    openWorkspace(card.getAttribute('data-card-id'));
+                });
+            });
+            container.querySelectorAll('.pin-card-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    togglePin(btn.getAttribute('data-pin-id'));
+                });
+            });
+        }
+
+        function renderHub() {
+            document.getElementById('pinned-pill-count').textContent = pinnedIds.length;
+            const q = searchQuery.toLowerCase().trim();
+
+            const pinnedSection = document.getElementById('pinned-section');
+            const pinnedGrid = document.getElementById('pinned-grid');
+            if (activeCategory === 'all' && !q && pinnedIds.length > 0) {
+                const pinnedTools = pinnedIds.map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
+                pinnedGrid.innerHTML = pinnedTools.map(createToolCardHtml).join('');
+                attachCardListeners(pinnedGrid);
+                pinnedSection.classList.remove('hidden');
+            } else {
+                pinnedSection.classList.add('hidden');
+            }
+
+            const filtered = TOOLS.filter(tool => {
+                const matchesCat = activeCategory === 'all' || (activeCategory === 'pinned' ? pinnedIds.includes(tool.id) : tool.category === activeCategory);
+                const matchesQ = !q || tool.title.toLowerCase().includes(q) || tool.desc.toLowerCase().includes(q) || tool.category.toLowerCase().includes(q);
+                return matchesCat && matchesQ;
+            });
+
+            const heading = document.getElementById('grid-heading');
+            heading.textContent = activeCategory === 'all' ? 'All Micro-Tools' : activeCategory === 'pinned' ? 'Your Pinned Tools' : `${activeCategory} Tools`;
+            document.getElementById('results-count').textContent = `Showing ${filtered.length} tool${filtered.length === 1 ? '' : 's'}`;
+
+            const grid = document.getElementById('tools-grid');
+            const empty = document.getElementById('empty-state');
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                if (activeCategory === 'pinned') {
+                    document.getElementById('empty-state-title').textContent = 'No pinned tools yet';
+                    document.getElementById('empty-state-sub').textContent = 'Click the star icon on any tool card to pin it here for quick access.';
+                } else {
+                    document.getElementById('empty-state-title').textContent = 'No matching tools found';
+                    document.getElementById('empty-state-sub').textContent = 'Try searching for another keyword like JSON, Email, or Hook.';
+                }
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(createToolCardHtml).join('');
+                attachCardListeners(grid);
+            }
+
+            document.querySelectorAll('.cat-pill').forEach(pill => {
+                const isAct = pill.getAttribute('data-category') === activeCategory;
+                pill.className = isAct
+                    ? 'cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-indigo-500/20 border-indigo-500/50 text-indigo-200 inline-flex items-center gap-1.5'
+                    : 'cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 inline-flex items-center gap-1.5';
+            });
+
+            lucide.createIcons();
+        }
+
+        // =========================================
+        // WORKSPACE RENDERING
+        // =========================================
+        function updateWorkspacePinUI() {
+            if (!currentToolId) return;
+            const isPinned = pinnedIds.includes(currentToolId);
+            const btn = document.getElementById('btn-workspace-pin');
+            const lbl = document.getElementById('workspace-pin-label');
+            lbl.textContent = isPinned ? 'Pinned' : 'Pin Tool';
+            btn.className = isPinned
+                ? 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-medium transition'
+                : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium transition';
+        }
+
+        function openWorkspace(toolId) {
+            const tool = TOOLS.find(t => t.id === toolId);
+            if (!tool) return;
+            currentToolId = tool.id;
+            const st = catStyles[tool.category];
+
+            document.getElementById('hub-view').classList.add('hidden');
+            document.getElementById('workspace-view').classList.remove('hidden');
+
+            document.getElementById('ws-icon-box').className = `w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${st.iconBg}`;
+            document.getElementById('ws-icon-box').innerHTML = `<i data-lucide="${tool.icon}" class="w-6 h-6"></i>`;
+            document.getElementById('ws-title').textContent = tool.title;
+            document.getElementById('ws-badge').className = `px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${st.badge}`;
+            document.getElementById('ws-badge').textContent = tool.category;
+            document.getElementById('ws-desc').textContent = tool.desc;
+            document.getElementById('ws-submit-label').textContent = tool.submitLabel || 'Generate';
+
+            const fieldsEl = document.getElementById('ws-fields');
+            fieldsEl.innerHTML = tool.fields.map(f => {
+                if (f.type === 'textarea') {
+                    return `<div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">${escapeHtml(f.label)}</label>
+                        <textarea name="${f.name}" rows="4" placeholder="${escapeHtml(f.placeholder || '')}" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition resize-y">${escapeHtml(f.default || '')}</textarea>
+                    </div>`;
+                }
+                if (f.type === 'select') {
+                    return `<div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">${escapeHtml(f.label)}</label>
+                        <select name="${f.name}" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition">
+                            ${f.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}
+                        </select>
+                    </div>`;
+                }
+                if (f.type === 'range') {
+                    return `<div>
+                        <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                            <span>${escapeHtml(f.label)}</span>
+                            <span id="range-val-${f.name}" class="text-cyan-400">${f.default}</span>
+                        </div>
+                        <input type="range" name="${f.name}" min="${f.min}" max="${f.max}" value="${f.default}" class="w-full accent-indigo-500" oninput="document.getElementById('range-val-${f.name}').textContent = this.value">
+                    </div>`;
+                }
+                if (f.type === 'checkbox') {
+                    return `<label class="inline-flex items-center gap-2.5 text-sm text-slate-300 cursor-pointer mr-4">
+                        <input type="checkbox" name="${f.name}" ${f.default ? 'checked' : ''} class="w-4 h-4 rounded accent-indigo-500">
+                        <span>${escapeHtml(f.label)}</span>
+                    </label>`;
+                }
+                return `<div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">${escapeHtml(f.label)}</label>
+                    <input type="${f.type || 'text'}" name="${f.name}" min="${f.min ?? ''}" max="${f.max ?? ''}" value="${escapeHtml(f.default || '')}" placeholder="${escapeHtml(f.placeholder || '')}" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition">
+                </div>`;
+            }).join('');
+
+            document.getElementById('ws-output-container').classList.add('hidden');
+            document.getElementById('ws-extra-widget').classList.add('hidden');
+            document.getElementById('ws-extra-widget').innerHTML = '';
+            updateWorkspacePinUI();
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('ws-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const tool = TOOLS.find(t => t.id === currentToolId);
+            if (!tool) return;
+            const values = {};
+            tool.fields.forEach(f => {
+                const el = e.target.elements[f.name];
+                if (!el) return;
+                values[f.name] = f.type === 'checkbox' ? el.checked : el.value;
+            });
+
+            const outWrap = document.getElementById('ws-output-container');
+            const loader = document.getElementById('ws-loading');
+            outWrap.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            setTimeout(() => {
+                try {
+                    const res = tool.run(values);
+                    lastPlainOutput = res.text;
+                    loader.classList.add('hidden');
+                    document.getElementById('ws-output').textContent = res.text;
+                    const metaEl = document.getElementById('ws-output-meta');
+                    if (res.meta) {
+                        metaEl.textContent = res.meta;
+                        metaEl.classList.remove('hidden');
+                    } else {
+                        metaEl.classList.add('hidden');
+                    }
+                    const extraEl = document.getElementById('ws-extra-widget');
+                    if (res.extraHtml) {
+                        extraEl.innerHTML = res.extraHtml;
+                        extraEl.classList.remove('hidden');
+                        if (res.afterRender) res.afterRender();
+                    } else {
+                        extraEl.classList.add('hidden');
+                        extraEl.innerHTML = '';
+                    }
+                    outWrap.classList.remove('hidden');
+                    saveHistory(tool, res.text);
+                    lucide.createIcons();
+                } catch (err) {
+                    loader.classList.add('hidden');
+                    lastPlainOutput = `Error generating output: ${err.message}`;
+                    document.getElementById('ws-output').textContent = lastPlainOutput;
+                    outWrap.classList.remove('hidden');
+                }
+            }, 340);
+        });
+
+        // =========================================
+        // HISTORY DRAWER
+        // =========================================
+        function renderHistory() {
+            const list = document.getElementById('history-list');
+            const badge = document.getElementById('history-count-badge');
+            if (historyItems.length > 0) {
+                badge.textContent = historyItems.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (historyItems.length === 0) {
+                list.innerHTML = `<div class="py-16 text-center text-slate-500 text-xs">
+                    <i data-lucide="clock" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
+                    No recent outputs yet.<br>Generate something in any tool!
+                </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            list.innerHTML = historyItems.map(item => `
+                <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-indigo-300 truncate">${escapeHtml(item.toolTitle)}</span>
+                        <span class="text-[10px] text-slate-500 shrink-0">${escapeHtml(item.time)}</span>
+                    </div>
+                    <p class="text-xs text-slate-400 line-clamp-3 whitespace-pre-wrap">${escapeHtml(item.preview)}</p>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" class="hist-copy-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-[11px] font-medium transition" data-hist-id="${item.id}">Copy</button>
+                        <button type="button" class="hist-open-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white text-[11px] font-medium border border-slate-800 transition" data-tool-id="${item.toolId}">Open Tool</button>
+                    </div>
+                </div>
+            `).join('');
+
+            list.querySelectorAll('.hist-copy-btn').forEach(b => {
+                b.addEventListener('click', () => {
+                    const found = historyItems.find(x => String(x.id) === b.getAttribute('data-hist-id'));
+                    if (found) copyText(found.fullText);
+                });
+            });
+            list.querySelectorAll('.hist-open-btn').forEach(b => {
+                b.addEventListener('click', () => {
+                    closeHistory();
+                    openWorkspace(b.getAttribute('data-tool-id'));
+                });
+            });
+            lucide.createIcons();
+        }
+
+        function openHistory() {
+            document.getElementById('history-backdrop').classList.remove('hidden');
+            document.getElementById('history-drawer').classList.remove('translate-x-full');
+            renderHistory();
+        }
+
+        function closeHistory() {
+            document.getElementById('history-backdrop').classList.add('hidden');
+            document.getElementById('history-drawer').classList.add('translate-x-full');
+        }
+
+        // =========================================
+        // EVENT BINDINGS & INIT
+        // =========================================
+        document.getElementById('btn-open-history').addEventListener('click', openHistory);
+        document.getElementById('btn-close-history').addEventListener('click', closeHistory);
+        document.getElementById('history-backdrop').addEventListener('click', closeHistory);
+        document.getElementById('btn-clear-history').addEventListener('click', () => {
+            historyItems = [];
+            try {
+                localStorage.removeItem(STORAGE_HISTORY);
+            } catch (err) {
+                // Ignore storage errors
+            }
+            renderHistory();
+            showToast('History cleared');
+        });
+
+        document.getElementById('btn-back-hub').addEventListener('click', () => {
+            document.getElementById('workspace-view').classList.add('hidden');
+            document.getElementById('hub-view').classList.remove('hidden');
+            currentToolId = null;
+            renderHub();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('header-logo-btn').addEventListener('click', () => {
+            document.getElementById('workspace-view').classList.add('hidden');
+            document.getElementById('hub-view').classList.remove('hidden');
+            currentToolId = null;
+            renderHub();
+        });
+
+        document.getElementById('btn-workspace-pin').addEventListener('click', () => {
+            if (currentToolId) togglePin(currentToolId);
+        });
+        document.getElementById('ws-copy-btn').addEventListener('click', () => {
+            if (lastPlainOutput) copyText(lastPlainOutput);
+        });
+
+        document.querySelectorAll('.cat-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                activeCategory = pill.getAttribute('data-category');
+                renderHub();
+            });
+        });
+
+        const searchInput = document.getElementById('tool-search-input');
+        const clearSearchBtn = document.getElementById('btn-clear-search');
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            renderHub();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            renderHub();
+        });
+
+        // Initial Boot
+        renderHub();
+        renderHistory();
+    </script>
+</body>
+</html>
