@@ -4,46 +4,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO & Open Graph Meta Tags -->
-    <title>PulseTools AI — 22 Free AI Micro-Tools for Creators, Writers &amp; Devs</title>
-    <meta name="description" content="Use 22 free, fast, browser-based AI micro-tools with zero login. Viral title generators, code explainers, JSON formatters, resume enhancers, UTM builders, and more.">
-    <meta property="og:title" content="PulseTools AI — 22 Free AI Micro-Tools Hub">
-    <meta property="og:description" content="Instant client-side tools for creators, students, developers, and marketers. Privacy-first, no signup required.">
+    <title>PulseTools AI — 22 Free Micro-Tools &amp; 6-Category Media Studio</title>
+    <meta name="description" content="PulseTools AI combines 22 instant client-side micro-tools and a 6-category Media & File Studio (Photo, Video, GIF, Audio, PDF, Archive/Unzip) with zero login.">
+    <meta property="og:title" content="PulseTools AI — 22 Free Micro-Tools &amp; Media Studio">
+    <meta property="og:description" content="Fast browser-based utilities for Creators, Writers, Developers, and Business plus Photo, Video, GIF, Audio, PDF, and Archive/Unzip tools.">
     <meta property="og:type" content="website">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Browser File Libraries: JSZip, jsPDF, PDF.js -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
-        // Configure Tailwind dark mode and Inter font stack
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        surface: '#020617',
+                        card: '#0f172a'
+                    }
                 }
             }
         };
     </script>
+
     <style>
-        /* Base dark-mode styling and custom scrollbars */
-        body { background-color: #020617; color: #f1f5f9; font-family: 'Inter', sans-serif; }
+        body {
+            background-color: #020617;
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #020617; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #334155; }
-        .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(12px); }
-        .fade-in { animation: fadeIn 0.22s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .glass {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(14px);
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .shimmer {
             background: linear-gradient(90deg, rgba(30,41,59,0.5) 25%, rgba(51,65,85,0.75) 50%, rgba(30,41,59,0.5) 75%);
             background-size: 200% 100%;
             animation: shimmer 1.1s infinite;
         }
-        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -55,37 +80,35 @@
         <div class="absolute bottom-0 left-1/2 w-[24rem] h-[24rem] bg-cyan-600/10 rounded-full blur-3xl"></div>
     </div>
 
-    <!-- Sticky Header / Navbar -->
-    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <!-- Sticky Header / Navigation -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/80 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Brand Logo -->
-            <button type="button" id="header-logo-btn" class="flex items-center gap-3 text-left group">
+            <button type="button" id="header-logo-btn" class="flex items-center gap-2.5 text-left group shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition">
                     <i data-lucide="zap" class="w-5 h-5 text-white"></i>
                 </div>
                 <div class="leading-tight">
                     <span class="block text-base sm:text-lg font-bold tracking-tight bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">PulseTools AI</span>
-                    <span class="hidden sm:block text-[11px] text-slate-400">Global Micro-Tools Hub</span>
+                    <span class="hidden md:block text-[11px] text-slate-400">22 Micro-Tools &amp; Media Studio</span>
                 </div>
             </button>
 
-            <!-- Right Controls -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
-                <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-medium">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>22 Live Tools &bull; No Login</span>
-                </div>
-
-                <!-- Buy Me a Coffee Support Link -->
+            <!-- Mode & Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap justify-end">
+                <button type="button" id="nav-all-btn" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition">
+                    All Hub
+                </button>
+                <button type="button" id="nav-studio-btn" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700/80 transition">
+                    Media Studio
+                </button>
                 <a href="https://buymeacoffee.com/dev07" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold transition">
+                   class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold transition">
                     <i data-lucide="coffee" class="w-3.5 h-3.5"></i>
                     <span class="hidden sm:inline">Buy Me a Coffee</span>
-                    <span class="sm:hidden">Support</span>
+                    <span class="sm:hidden">Coffee</span>
                 </a>
-
-                <!-- History Drawer Trigger -->
-                <button type="button" id="btn-open-history" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-medium transition">
+                <button type="button" id="btn-open-history" class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-medium transition">
                     <i data-lucide="history" class="w-4 h-4 text-cyan-400"></i>
                     <span class="hidden sm:inline">History</span>
                     <span id="history-count-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-cyan-500 text-slate-950 text-[10px] font-bold flex items-center justify-center">0</span>
@@ -94,44 +117,50 @@
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-12">
 
         <!-- HUB OVERVIEW VIEW -->
-        <section id="hub-view" class="fade-in space-y-8">
-            <!-- Hero + Search -->
-            <div class="text-center max-w-3xl mx-auto pt-2 sm:pt-4 space-y-4">
-                <div class="inline-flex lg:hidden items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-[11px] font-medium">
+        <section id="hub-view" class="fade-in space-y-10">
+            <!-- Hero & Search -->
+            <div class="text-center max-w-3xl mx-auto pt-1 sm:pt-3 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-medium">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>22 Live Tools &bull; No Login</span>
+                    <span>22 Micro-Tools + 6-Category Media Studio &bull; Zero Login</span>
                 </div>
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-                    Fast, Smart <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">AI Micro-Tools</span> in One Hub
+                    Fast, Smart <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent">AI Micro-Tools</span> &amp; Media Studio
                 </h1>
                 <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto">
-                    22 instant client-side tools for Creators, Writers, Developers, and Businesses. 100% free, zero signup, privacy-first.
+                    Instant client-side tools for Creators, Writers, Developers, and Business plus browser-based Photo, Video, GIF, Audio, PDF, and Archive/Unzip utilities.
                 </p>
 
-                <!-- Real-Time Search Bar -->
-                <div class="relative max-w-xl mx-auto pt-2">
-                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 mt-1 pointer-events-none"></i>
-                    <input id="tool-search-input" type="text" placeholder="Search 22 tools... (e.g. JSON, SEO, Email, Password)"
-                        class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 shadow-xl transition">
-                    <button type="button" id="btn-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 mt-1 p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Clear search">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
+                <!-- Search Bar with '/' Shortcut -->
+                <div class="relative max-w-xl mx-auto pt-1">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 mt-0.5 pointer-events-none"></i>
+                    <input id="tool-search-input" type="text" placeholder="Search 22 tools... (Press '/' to focus)"
+                        class="w-full pl-12 pr-20 py-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 shadow-xl transition">
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 mt-0.5 flex items-center gap-1.5">
+                        <button type="button" id="btn-clear-search" class="hidden p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Clear search">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                        <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-800 text-slate-400 border border-slate-700">/</span>
+                    </div>
                 </div>
 
-                <!-- Category Filter Pills -->
-                <div id="category-pills" class="flex flex-wrap items-center justify-center gap-2 pt-2">
-                    <button type="button" data-category="all" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-indigo-500/20 border-indigo-500/50 text-indigo-200">All (22)</button>
-                    <button type="button" data-category="pinned" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 inline-flex items-center gap-1.5">
+                <!-- Category Filter Pills & Request Tool Button -->
+                <div id="category-pills" class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <button type="button" data-category="all" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-indigo-500/20 border-indigo-500/50 text-indigo-200">All (22)</button>
+                    <button type="button" data-category="pinned" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 inline-flex items-center gap-1.5">
                         <i data-lucide="star" class="w-3.5 h-3.5"></i> Pinned (<span id="pinned-pill-count">0</span>)
                     </button>
-                    <button type="button" data-category="Creators" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Creators (6)</button>
-                    <button type="button" data-category="Writing" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Writing (6)</button>
-                    <button type="button" data-category="Dev" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Dev (5)</button>
-                    <button type="button" data-category="Business" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Business (5)</button>
+                    <button type="button" data-category="Creators" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Creators (6)</button>
+                    <button type="button" data-category="Writing" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Writing (6)</button>
+                    <button type="button" data-category="Dev" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Dev (5)</button>
+                    <button type="button" data-category="Business" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700">Business (5)</button>
+                    <button type="button" id="btn-open-request" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-cyan-500/10 hover:bg-cyan-500/20 border-cyan-500/35 text-cyan-300 inline-flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Request Tool
+                    </button>
                 </div>
             </div>
 
@@ -144,10 +173,10 @@
                 <div id="pinned-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
             </div>
 
-            <!-- All / Filtered Tools Grid -->
-            <div class="space-y-3">
+            <!-- 22 Micro-Tools Grid -->
+            <div id="micro-tools-block" class="space-y-3">
                 <div class="flex items-center justify-between">
-                    <h2 id="grid-heading" class="text-sm font-semibold uppercase tracking-wider text-slate-400">All Micro-Tools</h2>
+                    <h2 id="grid-heading" class="text-sm font-semibold uppercase tracking-wider text-slate-400">All 22 Micro-Tools</h2>
                     <span id="results-count" class="text-xs text-slate-500">Showing 22 tools</span>
                 </div>
                 <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
@@ -157,25 +186,114 @@
                     <p class="text-xs text-slate-500 mt-1" id="empty-state-sub">Try a different keyword or switch category filter.</p>
                 </div>
             </div>
+
+            <!-- 6-CATEGORY MEDIA & FILE STUDIO -->
+            <div id="media-studio-block" class="space-y-5 pt-2">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Browser Media &amp; File Studio</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">6 Media &amp; Archive Categories</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">Photo size/compress/scale/convert &amp; best frame, Video frames, GIF sequence, Audio trim, PDF ↔ Photos, and ZIP create/extract.</p>
+                    </div>
+                    <div id="media-category-tabs" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-2xl glass border border-slate-800/90 p-4 sm:p-6 shadow-xl">
+                    <!-- Left Controls -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 id="studio-tool-title" class="text-lg font-bold text-white">Photo Studio</h3>
+                            <span id="studio-category-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Photo</span>
+                        </div>
+                        <p id="studio-tool-desc" class="text-xs sm:text-sm text-slate-400"></p>
+
+                        <div>
+                            <label for="studio-subtool-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Operation</label>
+                            <select id="studio-subtool-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"></select>
+                        </div>
+
+                        <div>
+                            <label for="studio-file-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Upload File(s)</label>
+                            <input id="studio-file-input" type="file" multiple
+                                   class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 bg-slate-950/90 border border-slate-700/80 rounded-xl cursor-pointer">
+                            <p id="studio-file-hint" class="text-[11px] text-slate-500 mt-1"></p>
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Quick Presets</span>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="applyStudioPreset('compact')" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition">Compact</button>
+                                <button type="button" onclick="applyStudioPreset('balanced')" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition">Balanced</button>
+                                <button type="button" onclick="applyStudioPreset('high')" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition">High Res</button>
+                            </div>
+                        </div>
+
+                        <div id="studio-dynamic-params" class="space-y-3 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800"></div>
+
+                        <div class="flex items-center gap-2.5 pt-1">
+                            <button type="button" id="studio-run-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 hover:from-indigo-500 hover:via-violet-500 hover:to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition">
+                                Process File
+                            </button>
+                            <button type="button" id="studio-reset-btn" class="py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 text-sm transition">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Preview & Download -->
+                    <div class="lg:col-span-7 flex flex-col justify-between rounded-xl bg-slate-950/80 border border-slate-800 p-4 sm:p-5 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Preview &amp; Output</span>
+                            <span id="studio-status-text" class="text-xs text-cyan-400">Ready</span>
+                        </div>
+
+                        <div id="studio-preview-area" class="min-h-[250px] rounded-xl bg-slate-900/60 border border-dashed border-slate-700/80 flex flex-col items-center justify-center p-4 text-center overflow-auto">
+                            <p class="text-sm text-slate-400">Choose a media category and upload a file to preview and process.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+                            <div id="studio-meta-info" class="text-xs text-slate-400">No output generated yet.</div>
+                            <div id="studio-action-buttons" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partner Affiliate Section -->
+            <div class="p-5 sm:p-6 rounded-2xl glass border border-indigo-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+                <div class="space-y-1">
+                    <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Recommended Partner</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white">Launch your own fast global website like PulseTools AI</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">Hostinger offers fast global web hosting, free SSL, and easy setup for creators and developers.</p>
+                </div>
+                <a href="https://www.hostinger.com/?REFERRALCODE=YOUR_CODE" target="_blank" rel="sponsored nofollow noopener noreferrer"
+                   class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/20 transition">
+                    <span>Explore Deal</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
         </section>
 
-        <!-- DEDICATED TOOL WORKSPACE VIEW -->
+        <!-- DEDICATED MICRO-TOOL WORKSPACE VIEW -->
         <section id="workspace-view" class="hidden fade-in max-w-4xl mx-auto space-y-4">
-            <!-- Top Bar -->
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <button type="button" id="btn-back-hub" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-medium transition">
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     Back to Hub
                 </button>
-                <button type="button" id="btn-workspace-pin" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium transition">
-                    <i data-lucide="star" class="w-4 h-4"></i>
-                    <span id="workspace-pin-label">Pin Tool</span>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-workspace-share" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-cyan-300 text-xs font-medium transition">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                        Copy Link
+                    </button>
+                    <button type="button" id="btn-workspace-pin" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium transition">
+                        <i data-lucide="star" class="w-4 h-4"></i>
+                        <span id="workspace-pin-label">Pin Tool</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- Main Tool Card -->
             <div class="rounded-2xl glass border border-slate-800/90 p-5 sm:p-8 shadow-2xl space-y-6">
-                <!-- Header -->
                 <div class="flex items-start gap-4">
                     <div id="ws-icon-box" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"></div>
                     <div class="min-w-0">
@@ -187,7 +305,6 @@
                     </div>
                 </div>
 
-                <!-- Dynamic Form Container -->
                 <form id="ws-form" class="space-y-4">
                     <div id="ws-fields" class="space-y-4"></div>
                     <div class="pt-1 flex flex-wrap items-center gap-3">
@@ -198,14 +315,12 @@
                     </div>
                 </form>
 
-                <!-- Shimmer Loader -->
                 <div id="ws-loading" class="hidden pt-4 border-t border-slate-800 space-y-3">
                     <div class="h-4 w-36 rounded-lg shimmer"></div>
                     <div class="h-24 w-full rounded-xl shimmer"></div>
                     <div class="h-14 w-3/4 rounded-xl shimmer"></div>
                 </div>
 
-                <!-- Output Area -->
                 <div id="ws-output-container" class="hidden pt-6 border-t border-slate-800 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
@@ -218,39 +333,51 @@
                         </button>
                     </div>
                     <div id="ws-output" class="p-4 sm:p-5 rounded-xl bg-slate-950/90 border border-slate-800 text-slate-200 text-sm leading-relaxed whitespace-pre-wrap font-normal overflow-x-auto"></div>
-                    <!-- Extra interactive widget (e.g. Regex live test box) -->
                     <div id="ws-extra-widget" class="hidden"></div>
-                </div>
-
-                <!-- Recommended Partner Affiliate Card -->
-                <div id="affiliate-card" class="mt-6 p-4 sm:p-5 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Recommended Partner</span>
-                        <p class="text-sm text-slate-100 font-semibold">Launch your own fast global website like PulseTools AI</p>
-                        <p class="text-xs text-slate-400">Get high-speed global web hosting with free SSL &amp; domain &mdash; built for creators &amp; developers.</p>
-                    </div>
-                    <a href="https://www.hostinger.com/?REFERRALCODE=YOUR_CODE" target="_blank" rel="sponsored nofollow noopener noreferrer"
-                       class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition">
-                        <span>Explore Deal</span>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    </a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- AdSense-Ready Footer -->
-    <footer class="mt-12 border-t border-slate-800/80 bg-slate-950/70 py-8 px-4 text-center text-xs text-slate-400">
+    <!-- Footer -->
+    <footer class="mt-12 border-t border-slate-800/80 bg-slate-950/80 py-8 px-4 text-center text-xs text-slate-400">
         <div class="max-w-7xl mx-auto space-y-3">
             <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
                 <button type="button" onclick="openInfoModal('about')" class="hover:text-white transition">About Us</button>
                 <button type="button" onclick="openInfoModal('privacy')" class="hover:text-white transition">Privacy Policy</button>
                 <button type="button" onclick="openInfoModal('terms')" class="hover:text-white transition">Terms of Service</button>
                 <button type="button" onclick="openInfoModal('contact')" class="hover:text-white transition">Contact &amp; Advertise</button>
+                <a href="https://buymeacoffee.com/dev07" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 transition">Buy Me a Coffee</a>
             </div>
-            <p class="text-slate-500">&copy; 2026 PulseTools AI. All 22 tools run locally in your browser &bull; Privacy-First &amp; Zero Signup.</p>
+            <p class="text-slate-500">&copy; 2026 PulseTools AI. All tools run locally in your browser &bull; Privacy-First &amp; Zero Signup.</p>
         </div>
     </footer>
+
+    <!-- Request Tool Modal -->
+    <div id="request-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" onclick="if(event.target===this) closeRequestModal()">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center justify-between gap-3">
+                <h3 class="text-lg font-bold text-white">Request a New Tool</h3>
+                <button type="button" onclick="closeRequestModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-400">Suggest a micro-tool or media converter you want next on PulseTools AI.</p>
+            <div>
+                <label for="req-tool-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Tool Name</label>
+                <input id="req-tool-name" type="text" placeholder="e.g., WebP to AVIF, SRT Subtitle Fixer" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-indigo-500">
+            </div>
+            <div>
+                <label for="req-tool-notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Details (Optional)</label>
+                <textarea id="req-tool-notes" rows="3" placeholder="Describe how it should work..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"></textarea>
+            </div>
+            <div id="req-saved-msg" class="hidden text-xs text-emerald-400 font-medium">Saved to your local tool requests list!</div>
+            <div class="flex justify-end gap-2 pt-1">
+                <button type="button" onclick="closeRequestModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">Cancel</button>
+                <button type="button" id="btn-save-request" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">Save Request</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Reusable Legal & Info Modal -->
     <div id="info-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" onclick="if(event.target===this) closeInfoModal()">
@@ -269,7 +396,7 @@
     <div id="history-backdrop" class="hidden fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm"></div>
 
     <!-- History Drawer Panel -->
-    <aside id="history-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-250 flex flex-col">
+    <aside id="history-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
         <div class="p-5 border-b border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <i data-lucide="history" class="w-5 h-5 text-cyan-400"></i>
@@ -295,6 +422,10 @@
     </div>
 
     <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        }
+
         // =========================================
         // LEGAL & INFO MODAL CONTENT
         // =========================================
@@ -302,41 +433,36 @@
             about: {
                 title: 'About PulseTools AI',
                 body: `
-                    <p>PulseTools AI is a free, privacy-first global hub featuring 22 browser-based micro-tools built for creators, students, developers, and businesses.</p>
-                    <p>Every tool runs instantly on the client side with zero login required—helping you generate hooks, format JSON, craft emails, build SQL queries, and speed up everyday workflows.</p>
-                    <p>Our mission is to keep essential digital utilities fast, accessible, and completely clutter-free on both mobile and desktop.</p>
+                    <p>PulseTools AI is a free, privacy-first hub combining 22 client-side micro-tools and a 6-category Media &amp; File Studio (Photo, Video, GIF, Audio, PDF, Archive/Unzip).</p>
+                    <p>Most utilities run directly inside your browser with zero login required so you can work quickly on desktop or mobile.</p>
                 `
             },
             privacy: {
                 title: 'Privacy Policy',
                 body: `
-                    <p>Your privacy matters. PulseTools AI processes all tool inputs locally inside your web browser. We do not collect, transmit, or store your text, code, or generated outputs on any external server.</p>
-                    <p>Features like <strong>Pinned Tools</strong> and <strong>Recent History</strong> are saved exclusively in your device's browser <code class="px-1 py-0.5 rounded bg-slate-800 text-cyan-300">localStorage</code> and can be cleared anytime.</p>
-                    <p>Third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads based on prior visits. You can manage or opt out of personalized ads anytime through your browser or Google Ad Settings.</p>
+                    <p>PulseTools AI processes text and supported files locally inside your web browser rather than uploading your documents to a backend database.</p>
+                    <p>Pinned tools, recent history, and tool requests are saved in your browser's <code class="px-1 py-0.5 rounded bg-slate-800 text-cyan-300">localStorage</code> and can be cleared anytime.</p>
                 `
             },
             terms: {
                 title: 'Terms of Service',
                 body: `
-                    <p>PulseTools AI is provided "as is" without warranties of any kind, express or implied.</p>
-                    <p>Users are solely responsible for reviewing, verifying, and editing any generated outputs before publishing or using them for commercial, legal, or production purposes.</p>
-                    <p>Automated scraping, abuse, or attempting to disrupt the platform is strictly prohibited.</p>
+                    <p>PulseTools AI is provided "as is" without warranties of any kind. Always verify generated text, code, and exported media before production or commercial use.</p>
+                    <p>Abuse or automated scraping of the service is prohibited.</p>
                 `
             },
             contact: {
                 title: 'Contact & Advertise',
                 body: `
-                    <p>Have a feature request, found a bug, or interested in sponsoring a featured tool slot on PulseTools AI?</p>
+                    <p>Questions, partnership inquiries, or sponsorship requests can be sent to:</p>
                     <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
                         <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Email</p>
                         <p class="text-sm font-semibold text-indigo-400 select-all">contact@pulsetoolsai.com</p>
                     </div>
-                    <p class="text-xs text-slate-400">We typically respond to partnership and support inquiries within 24&ndash;48 hours.</p>
                 `
             }
         };
 
-        // Open legal/info modal with requested page content
         function openInfoModal(page) {
             const data = INFO_PAGES[page];
             if (!data) return;
@@ -348,20 +474,33 @@
             lucide.createIcons();
         }
 
-        // Close legal/info modal
         function closeInfoModal() {
             const modal = document.getElementById('info-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
+        function openRequestModal() {
+            document.getElementById('req-saved-msg').classList.add('hidden');
+            const modal = document.getElementById('request-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeRequestModal() {
+            const modal = document.getElementById('request-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
         // =========================================
-        // STORAGE KEYS & STATE
+        // STORAGE & UTILITIES
         // =========================================
         const STORAGE_PINS = 'pulsetools_pins_v2';
         const STORAGE_HISTORY = 'pulsetools_history_v2';
+        const STORAGE_REQUESTS = 'pulsetools_requests_v1';
 
-        // Safely load persisted state from localStorage with fallback
         function safeReadJson(key, fallback) {
             try {
                 const raw = localStorage.getItem(key);
@@ -378,9 +517,6 @@
         let currentToolId = null;
         let lastPlainOutput = '';
 
-        // =========================================
-        // UTILITIES
-        // =========================================
         function escapeHtml(str) {
             return String(str).replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -400,8 +536,15 @@
             }, 2200);
         }
 
-        // Copy text using execCommand fallback safe for sandboxed frames
         function copyText(text, msg = 'Copied to clipboard!') {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+            } else {
+                fallbackCopy(text, msg);
+            }
+        }
+
+        function fallbackCopy(text, msg) {
             const ta = document.createElement('textarea');
             ta.value = text;
             ta.style.position = 'fixed';
@@ -412,18 +555,14 @@
             try {
                 document.execCommand('copy');
                 showToast(msg);
-            } catch (e) {
+            } catch (err) {
                 showToast('Unable to copy');
             }
             document.body.removeChild(ta);
         }
 
         function savePins() {
-            try {
-                localStorage.setItem(STORAGE_PINS, JSON.stringify(pinnedIds));
-            } catch (err) {
-                // Ignore storage quota errors
-            }
+            try { localStorage.setItem(STORAGE_PINS, JSON.stringify(pinnedIds)); } catch (err) {}
         }
 
         function togglePin(id) {
@@ -445,17 +584,13 @@
                 toolId: tool.id,
                 toolTitle: tool.title,
                 category: tool.category,
-                preview: outputText.slice(0, 140),
-                fullText: outputText,
+                preview: String(outputText).slice(0, 140),
+                fullText: String(outputText),
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             };
             historyItems.unshift(entry);
             historyItems = historyItems.slice(0, 5);
-            try {
-                localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyItems));
-            } catch (err) {
-                // Ignore storage quota errors
-            }
+            try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyItems)); } catch (err) {}
             renderHistory();
         }
 
@@ -467,10 +602,9 @@
         };
 
         // =========================================
-        // 22 FULLY FUNCTIONAL CLIENT-SIDE TOOLS
+        // 22 CLIENT-SIDE MICRO-TOOLS
         // =========================================
         const TOOLS = [
-            // --- CREATORS (6) ---
             {
                 id: 'viral-title', category: 'Creators', icon: 'sparkles', title: 'Viral Title & Hook',
                 desc: 'Generate 5 scroll-stopping hooks for YouTube, Reels, or Blogs.',
@@ -560,13 +694,10 @@ Visual: Close-up face shot, bold pop-up text with ${v.topic}, quick zoom-in.
 
 📌 BODY (${is60 ? '4–50s' : '4–24s'})
 • Step 1: Show the common mistake people make with ${v.topic}.
-  Visual: Split-screen or red X overlay on screen.
-• Step 2: Reveal the faster, smarter way to handle ${v.topic}.
-  Visual: Screen recording with smooth highlight arrows.${is60 ? `\n• Step 3: Share a quick real-world example proving it works.\n  Visual: Before vs After comparison slide.` : ''}
+• Step 2: Reveal the faster, smarter way to handle ${v.topic}.${is60 ? `\n• Step 3: Share a quick real-world example proving it works.` : ''}
 
 🚀 CALL TO ACTION (${is60 ? '51–60s' : '25–30s'})
-Audio: "Save this video so you don't forget, and comment 'GUIDE' for the full checklist!"
-Visual: Point toward comment/save button with animated arrow.`;
+Audio: "Save this video so you don't forget, and comment 'GUIDE' for the full checklist!"`;
                     return { text, meta: `${v.duration} • ${v.style}` };
                 }
             },
@@ -613,8 +744,7 @@ ${v.role} | Building in public, sharing what works, skipping the fluff.`;
 🎨 Visual Layout Concept (${v.emotion}):
 • Left Side: Clean subject portrait showing ${v.emotion.toLowerCase()} expression with bright rim light.
 • Right Side: High-contrast object/screen related to "${v.topic}".
-• Colors: Dark slate background with bright yellow/cyan accent arrow pointing to the main focal point.
-• Typography: Extra-bold sans-serif text, thick subtle drop shadow, max 3 words.`;
+• Typography: Extra-bold sans-serif text, max 3 words.`;
                     return { text, meta: `${v.emotion} angle` };
                 }
             },
@@ -642,19 +772,13 @@ H2: Core Fundamentals of ${k}
 H2: Step-by-Step Playbook
   H3: Step 1 — Plan Your Workflow
   H3: Step 2 — Execute With Smart Automation
-  H3: Step 3 — Measure & Optimize Results
 
 H2: Common Mistakes ${v.audience} Make
-  H3: Overcomplicating the Process
-  H3: Ignoring Consistency
-
 H2: Frequently Asked Questions (FAQ)
 H2: Final Thoughts & Next Action Step`;
                     return { text, meta: 'SEO Structure' };
                 }
             },
-
-            // --- WRITING (6) ---
             {
                 id: 'text-summarizer', category: 'Writing', icon: 'align-left', title: 'Summarizer & Rewriter',
                 desc: 'Turn long text into crisp bullets, concise notes, or pro copy.',
@@ -668,17 +792,13 @@ H2: Final Thoughts & Next Action Step`;
                     if (!raw) return { text: 'Please paste some text to process.', meta: 'No input' };
                     const sentences = raw.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
                     let out = '';
-                    if (v.mode === 'Bullet Summary') {
-                        out = sentences.slice(0, 5).map(s => `• ${s}`).join('\n');
-                    } else if (v.mode === 'Concise') {
-                        out = sentences.slice(0, 2).join(' ');
-                    } else {
-                        out = raw.replace(/\bgonna\b/gi, 'going to').replace(/\bwanna\b/gi, 'want to').replace(/\bbig\b/gi, 'significant').replace(/\bgood\b/gi, 'effective').replace(/\bhelp\b/gi, 'assist');
+                    if (v.mode === 'Bullet Summary') out = sentences.slice(0, 5).map(s => `• ${s}`).join('\n');
+                    else if (v.mode === 'Concise') out = sentences.slice(0, 2).join(' ');
+                    else {
+                        out = raw.replace(/\bgonna\b/gi, 'going to').replace(/\bwanna\b/gi, 'want to').replace(/\bbig\b/gi, 'significant').replace(/\bgood\b/gi, 'effective');
                         out = out.charAt(0).toUpperCase() + out.slice(1);
                     }
-                    const w1 = raw.split(/\s+/).length;
-                    const w2 = out.split(/\s+/).length;
-                    return { text: out, meta: `${w1} → ${w2} words` };
+                    return { text: out, meta: `${raw.split(/\s+/).length} → ${out.split(/\s+/).length} words` };
                 }
             },
             {
@@ -686,7 +806,7 @@ H2: Final Thoughts & Next Action Step`;
                 desc: 'Ready-to-send emails with Subject Line, Body, CTA, and Sign-off.',
                 submitLabel: 'Write Email',
                 fields: [
-                    { name: 'recipient', label: 'Recipient', type: 'text', placeholder: 'e.g., Alex (Product Lead)', default: 'Alex' },
+                    { name: 'recipient', label: 'Recipient', type: 'text', placeholder: 'e.g., Alex', default: 'Alex' },
                     { name: 'purpose', label: 'Purpose / Goal', type: 'text', placeholder: 'e.g., Schedule a quick project sync', default: 'Schedule a quick project sync' },
                     { name: 'tone', label: 'Tone', type: 'select', options: ['Formal', 'Friendly', 'Follow-up'] }
                 ],
@@ -707,7 +827,7 @@ H2: Final Thoughts & Next Action Step`;
                 desc: 'Clean spacing, capitalization, and filler words with tone polish.',
                 submitLabel: 'Fix & Polish',
                 fields: [
-                    { name: 'text', label: 'Rough Text', type: 'textarea', placeholder: 'e.g., umm hi i just wanted to basically ask if u can send the report asap', default: 'umm hi i just wanted to basically ask if u can send the report asap' },
+                    { name: 'text', label: 'Rough Text', type: 'textarea', placeholder: 'e.g., umm hi i just wanted to ask if u can send the report asap', default: 'umm hi i just wanted to ask if u can send the report asap' },
                     { name: 'tone', label: 'Target Tone', type: 'select', options: ['Polished', 'Casual', 'Executive'] }
                 ],
                 run: (v) => {
@@ -731,7 +851,7 @@ H2: Final Thoughts & Next Action Step`;
                 desc: 'Convert messy meeting notes into prioritized action checklists.',
                 submitLabel: 'Extract Action Items',
                 fields: [
-                    { name: 'notes', label: 'Meeting Notes', type: 'textarea', placeholder: 'Paste raw notes, bullets, or chat recap...', default: 'Rahul needs to finish the landing page by Friday.\nSarah will review the pricing copy tomorrow.\nSchedule user testing session next week.\nUpdate analytics dashboard metrics.' }
+                    { name: 'notes', label: 'Meeting Notes', type: 'textarea', placeholder: 'Paste raw notes...', default: 'Rahul needs to finish the landing page by Friday.\nSarah will review the pricing copy tomorrow.\nSchedule user testing session next week.' }
                 ],
                 run: (v) => {
                     const lines = (v.notes || '').split(/\n|\./).map(l => l.trim()).filter(l => l.length > 4);
@@ -750,8 +870,8 @@ H2: Final Thoughts & Next Action Step`;
                 desc: 'Turn basic job duties into strong, results-driven resume lines.',
                 submitLabel: 'Enhance Bullets',
                 fields: [
-                    { name: 'duty', label: 'Job Duty / Task', type: 'text', placeholder: 'e.g., Managed social media accounts and posted content', default: 'Managed social media accounts and posted content' },
-                    { name: 'metric', label: 'Metric / Impact (Optional)', type: 'text', placeholder: 'e.g., grew followers by 40% in 3 months', default: 'grew engagement by 40%' }
+                    { name: 'duty', label: 'Job Duty / Task', type: 'text', placeholder: 'e.g., Managed social media accounts', default: 'Managed social media accounts and posted content' },
+                    { name: 'metric', label: 'Metric / Impact (Optional)', type: 'text', placeholder: 'e.g., grew followers by 40%', default: 'grew engagement by 40%' }
                 ],
                 run: (v) => {
                     const d = (v.duty || 'led project initiatives').replace(/\.$/, '');
@@ -773,7 +893,7 @@ Option 3 (Executive Concise):
                 desc: 'Generate quick Q&A flashcards and MCQs from any topic or text.',
                 submitLabel: 'Create Flashcards',
                 fields: [
-                    { name: 'topic', label: 'Topic or Study Text', type: 'textarea', placeholder: 'e.g., Photosynthesis, HTTP Status Codes, or paste notes...', default: 'HTTP Status Codes: 200 OK, 404 Not Found, 500 Server Error' }
+                    { name: 'topic', label: 'Topic or Study Text', type: 'textarea', placeholder: 'e.g., HTTP Status Codes...', default: 'HTTP Status Codes: 200 OK, 404 Not Found, 500 Server Error' }
                 ],
                 run: (v) => {
                     const t = (v.topic || 'Core Concept').trim().slice(0, 60);
@@ -796,8 +916,6 @@ A: Memorizing definitions without practicing real-world examples.
                     return { text, meta: '2 Cards + 1 MCQ' };
                 }
             },
-
-            // --- DEV (5) ---
             {
                 id: 'code-explainer', category: 'Dev', icon: 'code-2', title: 'Code Explainer',
                 desc: 'Line-by-line plain English breakdown & complexity notes.',
@@ -819,11 +937,9 @@ A: Memorizing definitions without practicing real-world examples.
                         else if (/\b(if|elif|else|switch)\b/.test(t)) note = 'Conditional logic branch.';
                         else if (/\breturn\b/.test(t)) note = 'Returns result to caller.';
                         else if (/\b(console\.log|print\()/.test(t)) note = 'Logs output to console.';
-                        else if (/\b(SELECT|FROM|WHERE)\b/i.test(t)) note = 'SQL query clause.';
                         return `L${i + 1}: ${t}\n   ↳ ${note}`;
                     }).join('\n\n');
-                    const hasLoop = /\b(for |while )/.test(code);
-                    const complexity = hasLoop ? 'Estimated Time: O(n) (contains loop)' : 'Estimated Time: O(1) (constant flow)';
+                    const complexity = /\b(for |while )/.test(code) ? 'Estimated Time: O(n)' : 'Estimated Time: O(1)';
                     return { text: `Language: ${v.language}\n${complexity}\n\n${explain}`, meta: `${lines.length} lines` };
                 }
             },
@@ -839,7 +955,7 @@ A: Memorizing definitions without practicing real-world examples.
                     try {
                         const parsed = JSON.parse(v.json);
                         if (v.action === 'Minify') return { text: JSON.stringify(parsed), meta: 'Valid • Minified' };
-                        if (v.action === 'Validate') return { text: `✅ Valid JSON!\nTop-level type: ${Array.isArray(parsed) ? 'Array' : typeof parsed}\nKeys/Length: ${Array.isArray(parsed) ? parsed.length : Object.keys(parsed).length}`, meta: 'Valid JSON' };
+                        if (v.action === 'Validate') return { text: `✅ Valid JSON!\nKeys/Length: ${Array.isArray(parsed) ? parsed.length : Object.keys(parsed).length}`, meta: 'Valid JSON' };
                         return { text: JSON.stringify(parsed, null, 2), meta: 'Valid • Prettified' };
                     } catch (err) {
                         return { text: `❌ Invalid JSON Error:\n${err.message}`, meta: 'Syntax Error' };
@@ -902,15 +1018,9 @@ A: Memorizing definitions without practicing real-world examples.
                     const limit = v.limit ? `\nLIMIT ${v.limit.trim()}` : '';
                     let sql = '';
                     if (v.action === 'SELECT') sql = `SELECT ${cols}\nFROM ${tbl}${where}${limit};`;
-                    else if (v.action === 'INSERT') {
-                        const vals = cols.split(',').map(() => '?').join(', ');
-                        sql = `INSERT INTO ${tbl} (${cols})\nVALUES (${vals});`;
-                    } else if (v.action === 'UPDATE') {
-                        const sets = cols.split(',').map(c => `${c.trim()} = ?`).join(', ');
-                        sql = `UPDATE ${tbl}\nSET ${sets}${where};`;
-                    } else {
-                        sql = `DELETE FROM ${tbl}${where};`;
-                    }
+                    else if (v.action === 'INSERT') sql = `INSERT INTO ${tbl} (${cols})\nVALUES (${cols.split(',').map(() => '?').join(', ')});`;
+                    else if (v.action === 'UPDATE') sql = `UPDATE ${tbl}\nSET ${cols.split(',').map(c => `${c.trim()} = ?`).join(', ')}${where};`;
+                    else sql = `DELETE FROM ${tbl}${where};`;
                     return { text: sql, meta: v.action };
                 }
             },
@@ -924,30 +1034,25 @@ A: Memorizing definitions without practicing real-world examples.
                 ],
                 run: (v) => {
                     const n = Math.min(20, Math.max(1, parseInt(v.count, 10) || 5));
-                    const names = ['Aarav Sharma', 'Maya Patel', 'Liam Chen', 'Sofia Garcia', 'Noah Kim', 'Emma Wilson', 'Rohan Verma', 'Olivia Brown'];
+                    const names = ['Aarav Sharma', 'Maya Patel', 'Liam Chen', 'Sofia Garcia', 'Noah Kim', 'Emma Wilson'];
                     const roles = ['Developer', 'Designer', 'PM', 'Marketer', 'Analyst'];
-                    const cities = ['Amritsar', 'London', 'New York', 'Singapore', 'Toronto', 'Berlin'];
                     const rows = Array.from({ length: n }, (_, i) => {
                         const name = names[i % names.length];
                         const email = name.toLowerCase().replace(/\s+/g, '.') + (i + 1) + '@example.com';
-                        return { id: i + 1, name, email, role: roles[i % roles.length], city: cities[i % cities.length] };
+                        return { id: i + 1, name, email, role: roles[i % roles.length] };
                     });
                     if (v.format === 'CSV') {
-                        const header = 'id,name,email,role,city';
-                        const body = rows.map(r => `${r.id},"${r.name}",${r.email},${r.role},${r.city}`).join('\n');
-                        return { text: `${header}\n${body}`, meta: `${n} rows • CSV` };
+                        return { text: `id,name,email,role\n` + rows.map(r => `${r.id},"${r.name}",${r.email},${r.role}`).join('\n'), meta: `${n} rows • CSV` };
                     }
                     return { text: JSON.stringify(rows, null, 2), meta: `${n} records • JSON` };
                 }
             },
-
-            // --- BUSINESS (5) ---
             {
                 id: 'image-prompt', category: 'Business', icon: 'image', title: 'AI Image Prompt Builder',
                 desc: 'Create production-ready prompts for Midjourney, Flux, & SDXL.',
                 submitLabel: 'Build Prompt',
                 fields: [
-                    { name: 'subject', label: 'Subject / Scene', type: 'text', placeholder: 'e.g., Futuristic coffee shop on Mars', default: 'Minimalist modern workspace at sunset' },
+                    { name: 'subject', label: 'Subject / Scene', type: 'text', placeholder: 'e.g., Minimalist workspace', default: 'Minimalist modern workspace at sunset' },
                     { name: 'style', label: 'Art Style', type: 'select', options: ['Photorealistic', 'Cyberpunk', '3D Pixar', 'Anime'] },
                     { name: 'lighting', label: 'Lighting', type: 'select', options: ['Cinematic', 'Golden Hour', 'Studio'] },
                     { name: 'ratio', label: 'Aspect Ratio', type: 'select', options: ['16:9', '9:16', '1:1'] }
@@ -964,8 +1069,7 @@ A: Memorizing definitions without practicing real-world examples.
                         'Golden Hour': 'warm golden hour sunlight, soft lens flare, amber glow',
                         Studio: 'balanced softbox studio lighting, crisp highlights'
                     };
-                    const prompt = `${v.subject || 'Modern futuristic workspace'}, ${styles[v.style]}, ${lights[v.lighting]}, masterpiece composition --ar ${v.ratio} --v 6.1`;
-                    return { text: prompt, meta: `${v.style} • ${v.ratio}` };
+                    return { text: `${v.subject || 'Modern futuristic workspace'}, ${styles[v.style]}, ${lights[v.lighting]} --ar ${v.ratio}`, meta: `${v.style} • ${v.ratio}` };
                 }
             },
             {
@@ -973,23 +1077,16 @@ A: Memorizing definitions without practicing real-world examples.
                 desc: 'Persuasive e-commerce headline, bullets, and sales copy.',
                 submitLabel: 'Write Description',
                 fields: [
-                    { name: 'name', label: 'Product Name', type: 'text', placeholder: 'e.g., Ergonomic Desk Lamp Pro', default: 'Smart LED Desk Lamp' },
-                    { name: 'features', label: 'Key Features', type: 'text', placeholder: 'e.g., Auto-dimming, USB-C, eye-care mode', default: 'Auto-dimming, Eye-care LED, USB-C charging' },
-                    { name: 'audience', label: 'Target Audience', type: 'text', placeholder: 'e.g., Remote workers & students', default: 'Remote workers & students' }
+                    { name: 'name', label: 'Product Name', type: 'text', placeholder: 'e.g., Smart LED Desk Lamp', default: 'Smart LED Desk Lamp' },
+                    { name: 'features', label: 'Key Features', type: 'text', placeholder: 'e.g., Auto-dimming, USB-C', default: 'Auto-dimming, Eye-care LED, USB-C charging' },
+                    { name: 'audience', label: 'Target Audience', type: 'text', placeholder: 'e.g., Remote workers', default: 'Remote workers & students' }
                 ],
                 run: (v) => {
-                    const feats = (v.features || 'Premium build, Easy setup').split(',').map(f => `• ${f.trim()}`).join('\n');
-                    const text =
-`✨ ${v.name || 'Premium Product'} — Built for ${v.audience || 'Everyday Excellence'}
-
-Upgrade your daily routine with ${v.name}. Designed specifically for ${v.audience}, it combines modern design with reliable performance so you can focus on what matters most.
-
-Key Highlights:
-${feats}
-
-Why You'll Love It:
-Fast to set up, effortless to use, and crafted to last. Order today and experience the difference!`;
-                    return { text, meta: 'E-commerce Ready' };
+                    const feats = (v.features || 'Premium build').split(',').map(f => `• ${f.trim()}`).join('\n');
+                    return {
+                        text: `✨ ${v.name || 'Premium Product'} — Built for ${v.audience || 'Everyday Excellence'}\n\nKey Highlights:\n${feats}\n\nOrder today for fast setup and reliable performance.`,
+                        meta: 'E-commerce Ready'
+                    };
                 }
             },
             {
@@ -997,32 +1094,24 @@ Fast to set up, effortless to use, and crafted to last. Order today and experien
                 desc: 'Short, high-reply outreach DM plus a polite follow-up.',
                 submitLabel: 'Generate DM',
                 fields: [
-                    { name: 'role', label: 'Prospect Role', type: 'text', placeholder: 'e.g., Agency Founder, YouTuber', default: 'SaaS Founder' },
-                    { name: 'offer', label: 'Your Offer', type: 'text', placeholder: 'e.g., Fast landing page redesign', default: 'High-converting landing page redesign' },
+                    { name: 'role', label: 'Prospect Role', type: 'text', placeholder: 'e.g., SaaS Founder', default: 'SaaS Founder' },
+                    { name: 'offer', label: 'Your Offer', type: 'text', placeholder: 'e.g., Landing page audit', default: 'High-converting landing page redesign' },
                     { name: 'goal', label: 'Goal', type: 'select', options: ['Book a 10-min call', 'Share free sample', 'Start a conversation'] }
                 ],
-                run: (v) => {
-                    const text =
-`📩 INITIAL DM
-Hey [Name] — love what you're building as a ${v.role}.
-Quick question: are you open to a ${v.offer}?
-Would love to ${v.goal.toLowerCase()} if it's on your radar this week!
-
-🔁 FOLLOW-UP (3 days later)
-Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pressure—should I send over a quick idea?`;
-                    return { text, meta: v.goal };
-                }
+                run: (v) => ({
+                    text: `📩 INITIAL DM\nHey [Name] — love what you're building as a ${v.role}. Open to ${v.offer}? Would love to ${v.goal.toLowerCase()}.\n\n🔁 FOLLOW-UP\nHey [Name] — gentle bump in case this got buried. Happy to keep it quick!`,
+                    meta: v.goal
+                })
             },
             {
                 id: 'utm-builder', category: 'Business', icon: 'link', title: 'UTM Link Builder',
                 desc: 'Build clean, URL-encoded marketing campaign tracking links.',
                 submitLabel: 'Build UTM URL',
                 fields: [
-                    { name: 'url', label: 'Base Website URL', type: 'text', placeholder: 'https://example.com/pricing', default: 'https://pulsetoolsai.com' },
-                    { name: 'source', label: 'utm_source', type: 'text', placeholder: 'e.g., youtube, newsletter', default: 'youtube' },
-                    { name: 'medium', label: 'utm_medium', type: 'text', placeholder: 'e.g., social, email, cpc', default: 'social' },
-                    { name: 'campaign', label: 'utm_campaign', type: 'text', placeholder: 'e.g., launch_2026', default: 'launch_2026' },
-                    { name: 'content', label: 'utm_content (optional)', type: 'text', placeholder: 'e.g., bio_link', default: '' }
+                    { name: 'url', label: 'Base Website URL', type: 'text', placeholder: 'https://example.com', default: 'https://pulsetoolsai.vercel.app' },
+                    { name: 'source', label: 'utm_source', type: 'text', placeholder: 'e.g., reddit, x', default: 'reddit' },
+                    { name: 'medium', label: 'utm_medium', type: 'text', placeholder: 'e.g., social', default: 'social' },
+                    { name: 'campaign', label: 'utm_campaign', type: 'text', placeholder: 'e.g., launch_2026', default: 'launch_2026' }
                 ],
                 run: (v) => {
                     try {
@@ -1030,10 +1119,9 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
                         if (v.source) u.searchParams.set('utm_source', v.source.trim());
                         if (v.medium) u.searchParams.set('utm_medium', v.medium.trim());
                         if (v.campaign) u.searchParams.set('utm_campaign', v.campaign.trim());
-                        if (v.content) u.searchParams.set('utm_content', v.content.trim());
                         return { text: u.toString(), meta: 'Valid Encoded URL' };
-                    } catch (e) {
-                        return { text: '❌ Invalid Base URL. Please include https:// (e.g., https://example.com)', meta: 'Error' };
+                    } catch (err) {
+                        return { text: '❌ Invalid Base URL. Include https://', meta: 'Error' };
                     }
                 }
             },
@@ -1051,28 +1139,26 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
                 run: (v) => {
                     const len = Math.min(64, Math.max(8, parseInt(v.length, 10) || 20));
                     if (v.mode === 'Passphrase') {
-                        const words = ['pulse', 'orbit', 'nova', 'cyber', 'cloud', 'prism', 'spark', 'atlas', 'vector', 'pixel', 'lunar', 'zenith'];
+                        const words = ['pulse', 'orbit', 'nova', 'cyber', 'cloud', 'prism', 'spark', 'atlas'];
                         const arr = new Uint32Array(4);
                         crypto.getRandomValues(arr);
-                        const phrase = Array.from(arr, x => words[x % words.length]).join('-') + '-' + (arr[0] % 90 + 10);
-                        return { text: phrase, meta: 'Strength: Strong' };
+                        return { text: Array.from(arr, x => words[x % words.length]).join('-') + '-' + (arr[0] % 90 + 10), meta: 'Strong Passphrase' };
                     }
                     let charset = 'abcdefghijklmnopqrstuvwxyz';
                     if (v.upper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
                     if (v.numbers) charset += '0123456789';
-                    if (v.symbols && v.mode === 'Password') charset += '!@#$%^&*()-_=+[]{}';
+                    if (v.symbols && v.mode === 'Password') charset += '!@#$%^&*()-_=+';
                     const buf = new Uint32Array(len);
                     crypto.getRandomValues(buf);
                     let out = Array.from(buf, x => charset[x % charset.length]).join('');
                     if (v.mode === 'API Key') out = `pk_live_${out}`;
-                    const strength = len >= 20 ? 'Very Strong' : len >= 14 ? 'Strong' : 'Moderate';
-                    return { text: out, meta: `${len} chars • ${strength}` };
+                    return { text: out, meta: `${len} chars • Strong` };
                 }
             }
         ];
 
         // =========================================
-        // HUB RENDERING (SEARCH + FILTER + PIN)
+        // HUB & WORKSPACE RENDERING
         // =========================================
         function createToolCardHtml(tool) {
             const isPinned = pinnedIds.includes(tool.id);
@@ -1132,8 +1218,7 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
                 return matchesCat && matchesQ;
             });
 
-            const heading = document.getElementById('grid-heading');
-            heading.textContent = activeCategory === 'all' ? 'All Micro-Tools' : activeCategory === 'pinned' ? 'Your Pinned Tools' : `${activeCategory} Tools`;
+            document.getElementById('grid-heading').textContent = activeCategory === 'all' ? 'All 22 Micro-Tools' : activeCategory === 'pinned' ? 'Your Pinned Tools' : `${activeCategory} Tools`;
             document.getElementById('results-count').textContent = `Showing ${filtered.length} tool${filtered.length === 1 ? '' : 's'}`;
 
             const grid = document.getElementById('tools-grid');
@@ -1141,13 +1226,6 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
             if (filtered.length === 0) {
                 grid.innerHTML = '';
                 empty.classList.remove('hidden');
-                if (activeCategory === 'pinned') {
-                    document.getElementById('empty-state-title').textContent = 'No pinned tools yet';
-                    document.getElementById('empty-state-sub').textContent = 'Click the star icon on any tool card to pin it here for quick access.';
-                } else {
-                    document.getElementById('empty-state-title').textContent = 'No matching tools found';
-                    document.getElementById('empty-state-sub').textContent = 'Try searching for another keyword like JSON, Email, or Hook.';
-                }
             } else {
                 empty.classList.add('hidden');
                 grid.innerHTML = filtered.map(createToolCardHtml).join('');
@@ -1157,22 +1235,18 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
             document.querySelectorAll('.cat-pill').forEach(pill => {
                 const isAct = pill.getAttribute('data-category') === activeCategory;
                 pill.className = isAct
-                    ? 'cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-indigo-500/20 border-indigo-500/50 text-indigo-200 inline-flex items-center gap-1.5'
-                    : 'cat-pill px-4 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 inline-flex items-center gap-1.5';
+                    ? 'cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-indigo-500/20 border-indigo-500/50 text-indigo-200 inline-flex items-center gap-1.5'
+                    : 'cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 inline-flex items-center gap-1.5';
             });
 
             lucide.createIcons();
         }
 
-        // =========================================
-        // WORKSPACE RENDERING
-        // =========================================
         function updateWorkspacePinUI() {
             if (!currentToolId) return;
             const isPinned = pinnedIds.includes(currentToolId);
             const btn = document.getElementById('btn-workspace-pin');
-            const lbl = document.getElementById('workspace-pin-label');
-            lbl.textContent = isPinned ? 'Pinned' : 'Pin Tool';
+            document.getElementById('workspace-pin-label').textContent = isPinned ? 'Pinned' : 'Pin Tool';
             btn.className = isPinned
                 ? 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-medium transition'
                 : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs font-medium transition';
@@ -1195,8 +1269,7 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
             document.getElementById('ws-desc').textContent = tool.desc;
             document.getElementById('ws-submit-label').textContent = tool.submitLabel || 'Generate';
 
-            const fieldsEl = document.getElementById('ws-fields');
-            fieldsEl.innerHTML = tool.fields.map(f => {
+            document.getElementById('ws-fields').innerHTML = tool.fields.map(f => {
                 if (f.type === 'textarea') {
                     return `<div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">${escapeHtml(f.label)}</label>
@@ -1287,11 +1360,371 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
                     document.getElementById('ws-output').textContent = lastPlainOutput;
                     outWrap.classList.remove('hidden');
                 }
-            }, 340);
+            }, 260);
         });
 
         // =========================================
-        // HISTORY DRAWER
+        // 6-CATEGORY MEDIA & FILE STUDIO
+        // =========================================
+        const MEDIA_CATEGORIES = [
+            {
+                id: 'Photo',
+                title: 'Photo Compress, Scale, Convert & Best Frame',
+                desc: 'Adjust file size, scale or set exact dimensions, convert JPG/PNG/WebP, or grab the sharpest frame from a video/motion clip.',
+                accept: 'image/*,video/*',
+                hint: 'Upload JPG, PNG, WebP, or a motion clip for frame selection.',
+                subTools: [
+                    { id: 'photo-adjust', label: 'Compress, Resize & Convert (JPG / PNG / WebP)' },
+                    { id: 'photo-best-frame', label: 'Best Frame / Motion Clip Snapshot' }
+                ]
+            },
+            {
+                id: 'Video',
+                title: 'Video Frame Extractor & Dimension Inspector',
+                desc: 'Preview video playback, inspect resolution, and capture high-res frames at any timestamp.',
+                accept: 'video/*',
+                hint: 'Select a video file to preview and extract frames.',
+                subTools: [
+                    { id: 'video-extract-frame', label: 'Extract Frame at Timestamp' },
+                    { id: 'video-inspect', label: 'Inspect Video Metadata & Frame' }
+                ]
+            },
+            {
+                id: 'GIF',
+                title: 'GIF Sequence & Frame Grabber',
+                desc: 'Preview multiple photos as an animated frame sequence or capture video frames for GIF creation.',
+                accept: 'image/*,video/*',
+                hint: 'Select multiple images for sequence preview or one video for frame grab.',
+                subTools: [
+                    { id: 'gif-sequence', label: 'Photos to Animated Sequence Preview' },
+                    { id: 'gif-from-video', label: 'Grab Video Frame for GIF' }
+                ]
+            },
+            {
+                id: 'Audio',
+                title: 'Audio & Video Soundtrack Player / Trimmer',
+                desc: 'Play audio or video tracks locally with start/end time range controls.',
+                accept: 'audio/*,video/*',
+                hint: 'Select an audio or video file to preview and set trim range.',
+                subTools: [
+                    { id: 'audio-trim', label: 'Audio / Video Range Player' }
+                ]
+            },
+            {
+                id: 'PDF',
+                title: 'PDF ↔ Photos Converter',
+                desc: 'Render PDF page 1 as PNG via PDF.js or combine multiple images into a downloadable PDF via jsPDF.',
+                accept: 'application/pdf,image/*',
+                hint: 'Upload a PDF to export an image or upload images to build a PDF.',
+                subTools: [
+                    { id: 'pdf-to-images', label: 'PDF Page to PNG Image' },
+                    { id: 'images-to-pdf', label: 'Photos to PDF Document' }
+                ]
+            },
+            {
+                id: 'Archive',
+                title: 'Archive / Unzip (.ZIP Studio)',
+                desc: 'Inspect and list files inside a .zip archive or pack multiple files into a .zip download via JSZip.',
+                accept: '.zip,application/zip,*/*',
+                hint: 'Upload a .zip file to extract list or select multiple files to create a .zip.',
+                subTools: [
+                    { id: 'zip-extract', label: 'Unzip / Inspect .ZIP Contents' },
+                    { id: 'zip-create', label: 'Create .ZIP from Multiple Files' }
+                ]
+            }
+        ];
+
+        let activeMediaCat = 'Photo';
+        let studioFiles = [];
+
+        function renderMediaCategoryTabs() {
+            const tabs = document.getElementById('media-category-tabs');
+            tabs.innerHTML = MEDIA_CATEGORIES.map(c => {
+                const active = activeMediaCat === c.id;
+                return `<button type="button" onclick="selectMediaCategory('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${active ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-slate-300 hover:text-white border border-slate-800'}">${escapeHtml(c.id)}</button>`;
+            }).join('');
+        }
+
+        function selectMediaCategory(catId) {
+            activeMediaCat = catId;
+            renderMediaCategoryTabs();
+            const cat = MEDIA_CATEGORIES.find(c => c.id === catId);
+            document.getElementById('studio-tool-title').textContent = cat.title;
+            document.getElementById('studio-category-badge').textContent = cat.id;
+            document.getElementById('studio-tool-desc').textContent = cat.desc;
+            const inputEl = document.getElementById('studio-file-input');
+            inputEl.setAttribute('accept', cat.accept);
+            document.getElementById('studio-file-hint').textContent = cat.hint;
+
+            const sel = document.getElementById('studio-subtool-select');
+            sel.innerHTML = cat.subTools.map(st => `<option value="${st.id}">${escapeHtml(st.label)}</option>`).join('');
+            onStudioSubToolChange();
+        }
+
+        function onStudioSubToolChange() {
+            const subId = document.getElementById('studio-subtool-select').value;
+            const box = document.getElementById('studio-dynamic-params');
+            if (subId === 'photo-adjust') {
+                box.innerHTML = `
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Width (px, 0 = auto)</label>
+                            <input id="param-width" type="number" value="0" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Height (px, 0 = auto)</label>
+                            <input id="param-height" type="number" value="0" min="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Quality (0.1–1.0)</label>
+                            <input id="param-quality" type="number" step="0.05" min="0.1" max="1" value="0.8" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Output Format</label>
+                            <select id="param-format" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                                <option value="image/jpeg">JPG</option>
+                                <option value="image/png">PNG</option>
+                                <option value="image/webp">WebP</option>
+                            </select>
+                        </div>
+                    </div>`;
+            } else if (subId === 'photo-best-frame' || subId === 'video-extract-frame' || subId === 'gif-from-video' || subId === 'video-inspect') {
+                box.innerHTML = `
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Timestamp (seconds)</label>
+                        <input id="param-time-sec" type="number" step="0.5" min="0" value="1" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    </div>`;
+            } else if (subId === 'gif-sequence') {
+                box.innerHTML = `
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Frame Interval (ms)</label>
+                        <input id="param-interval-ms" type="number" step="50" min="100" max="3000" value="400" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                    </div>`;
+            } else if (subId === 'audio-trim') {
+                box.innerHTML = `
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Start (sec)</label>
+                            <input id="param-start-sec" type="number" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">End (sec, 0 = full)</label>
+                            <input id="param-end-sec" type="number" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white">
+                        </div>
+                    </div>`;
+            } else {
+                box.innerHTML = `<p class="text-xs text-slate-400">Select file(s) above and click <span class="text-white font-semibold">Process File</span>.</p>`;
+            }
+        }
+
+        function applyStudioPreset(mode) {
+            const qEl = document.getElementById('param-quality');
+            const wEl = document.getElementById('param-width');
+            if (qEl) qEl.value = mode === 'compact' ? '0.55' : mode === 'high' ? '0.95' : '0.8';
+            if (wEl) wEl.value = mode === 'compact' ? '1080' : '0';
+            document.getElementById('studio-status-text').textContent = `Preset: ${mode}`;
+        }
+
+        function handleStudioFiles(fileList) {
+            studioFiles = Array.from(fileList || []);
+            document.getElementById('studio-status-text').textContent = `${studioFiles.length} file(s) selected`;
+            const prev = document.getElementById('studio-preview-area');
+            if (!studioFiles.length) return;
+
+            const first = studioFiles[0];
+            const url = URL.createObjectURL(first);
+            if (first.type.startsWith('image/')) {
+                prev.innerHTML = `<img src="${url}" alt="Preview" class="max-h-56 rounded-lg object-contain">`;
+            } else if (first.type.startsWith('video/')) {
+                prev.innerHTML = `<video src="${url}" controls class="max-h-56 rounded-lg"></video>`;
+            } else if (first.type.startsWith('audio/')) {
+                prev.innerHTML = `<audio src="${url}" controls class="w-full max-w-md"></audio>`;
+            } else {
+                prev.innerHTML = `<div class="text-xs text-slate-300 space-y-1">${studioFiles.map(f => `<div>• ${escapeHtml(f.name)} (${(f.size / 1024).toFixed(1)} KB)</div>`).join('')}</div>`;
+            }
+        }
+
+        function setStudioDownload(url, filename, label = 'Download Output') {
+            document.getElementById('studio-action-buttons').innerHTML = `
+                <a href="${url}" download="${escapeHtml(filename)}" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition">${escapeHtml(label)}</a>
+            `;
+        }
+
+        async function runStudioProcess() {
+            const subId = document.getElementById('studio-subtool-select').value;
+            const prev = document.getElementById('studio-preview-area');
+            const meta = document.getElementById('studio-meta-info');
+            const status = document.getElementById('studio-status-text');
+            document.getElementById('studio-action-buttons').innerHTML = '';
+
+            if (!studioFiles.length) {
+                status.textContent = 'Please select a file first';
+                return;
+            }
+
+            status.textContent = 'Processing...';
+            try {
+                if (subId === 'photo-adjust') {
+                    const file = studioFiles[0];
+                    const wIn = parseInt(document.getElementById('param-width')?.value || '0', 10);
+                    const hIn = parseInt(document.getElementById('param-height')?.value || '0', 10);
+                    const qual = parseFloat(document.getElementById('param-quality')?.value || '0.8');
+                    const mime = document.getElementById('param-format')?.value || 'image/jpeg';
+
+                    const img = await new Promise((res, rej) => {
+                        const im = new Image();
+                        im.onload = () => res(im);
+                        im.onerror = rej;
+                        im.src = URL.createObjectURL(file);
+                    });
+
+                    let targetW = wIn > 0 ? wIn : img.naturalWidth;
+                    let targetH = hIn > 0 ? hIn : img.naturalHeight;
+                    if (wIn > 0 && hIn === 0) targetH = Math.round((img.naturalHeight / img.naturalWidth) * wIn);
+                    if (hIn > 0 && wIn === 0) targetW = Math.round((img.naturalWidth / img.naturalHeight) * hIn);
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    if (mime === 'image/jpeg') {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, targetW, targetH);
+                    }
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                    const blob = await new Promise(r => canvas.toBlob(r, mime, qual));
+                    const outUrl = URL.createObjectURL(blob);
+                    const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+                    prev.innerHTML = `<img src="${outUrl}" class="max-h-56 rounded-lg object-contain">`;
+                    meta.textContent = `Output: ${targetW}×${targetH}px • ${(blob.size / 1024).toFixed(1)} KB (was ${(file.size / 1024).toFixed(1)} KB)`;
+                    setStudioDownload(outUrl, `pulsetools-photo.${ext}`);
+                    status.textContent = 'Done';
+                } else if (subId === 'photo-best-frame' || subId === 'video-extract-frame' || subId === 'gif-from-video' || subId === 'video-inspect') {
+                    const sec = parseFloat(document.getElementById('param-time-sec')?.value || '1');
+                    const vid = document.createElement('video');
+                    vid.src = URL.createObjectURL(studioFiles[0]);
+                    vid.muted = true;
+                    await new Promise(r => { vid.onloadedmetadata = r; });
+                    vid.currentTime = Math.min(sec, Math.max(0, vid.duration - 0.1));
+                    await new Promise(r => { vid.onseeked = r; });
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = vid.videoWidth || 640;
+                    canvas.height = vid.videoHeight || 360;
+                    canvas.getContext('2d').drawImage(vid, 0, 0, canvas.width, canvas.height);
+                    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+                    const outUrl = URL.createObjectURL(blob);
+                    prev.innerHTML = `<img src="${outUrl}" class="max-h-56 rounded-lg object-contain">`;
+                    meta.textContent = `Frame @ ${vid.currentTime.toFixed(1)}s • ${canvas.width}×${canvas.height}px • Duration ${vid.duration.toFixed(1)}s`;
+                    setStudioDownload(outUrl, `frame-${vid.currentTime.toFixed(1)}s.png`);
+                    status.textContent = 'Frame ready';
+                } else if (subId === 'gif-sequence') {
+                    const imgs = studioFiles.filter(f => f.type.startsWith('image/'));
+                    if (!imgs.length) { status.textContent = 'Select image files'; return; }
+                    const interval = parseInt(document.getElementById('param-interval-ms')?.value || '400', 10);
+                    let idx = 0;
+                    const urls = imgs.map(f => URL.createObjectURL(f));
+                    prev.innerHTML = `<img id="seq-img" src="${urls[0]}" class="max-h-56 rounded-lg object-contain">`;
+                    if (window._seqTimer) clearInterval(window._seqTimer);
+                    window._seqTimer = setInterval(() => {
+                        const el = document.getElementById('seq-img');
+                        if (!el) { clearInterval(window._seqTimer); return; }
+                        idx = (idx + 1) % urls.length;
+                        el.src = urls[idx];
+                    }, interval);
+                    meta.textContent = `Sequence: ${imgs.length} frames @ ${interval}ms`;
+                    status.textContent = 'Playing sequence';
+                } else if (subId === 'audio-trim') {
+                    const start = parseFloat(document.getElementById('param-start-sec')?.value || '0');
+                    const end = parseFloat(document.getElementById('param-end-sec')?.value || '0');
+                    const url = URL.createObjectURL(studioFiles[0]);
+                    prev.innerHTML = `<audio id="trim-player" src="${url}" controls class="w-full max-w-md"></audio>`;
+                    const player = document.getElementById('trim-player');
+                    player.currentTime = start;
+                    player.ontimeupdate = () => {
+                        if (end > start && player.currentTime >= end) player.pause();
+                    };
+                    meta.textContent = `Range: ${start}s to ${end > 0 ? end + 's' : 'End'}`;
+                    setStudioDownload(url, studioFiles[0].name, 'Download File');
+                    status.textContent = 'Ready';
+                } else if (subId === 'images-to-pdf') {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF();
+                    let added = 0;
+                    for (const f of studioFiles.filter(x => x.type.startsWith('image/'))) {
+                        const dataUrl = await new Promise(r => {
+                            const rd = new FileReader();
+                            rd.onload = () => r(rd.result);
+                            rd.readAsDataURL(f);
+                        });
+                        const im = await new Promise(r => {
+                            const i = new Image();
+                            i.onload = () => r(i);
+                            i.src = dataUrl;
+                        });
+                        if (added > 0) doc.addPage();
+                        const pw = doc.internal.pageSize.getWidth() - 20;
+                        const ph = Math.min(doc.internal.pageSize.getHeight() - 20, (im.height / im.width) * pw);
+                        doc.addImage(dataUrl, 'JPEG', 10, 10, pw, ph);
+                        added++;
+                    }
+                    const pdfBlob = doc.output('blob');
+                    const outUrl = URL.createObjectURL(pdfBlob);
+                    prev.innerHTML = `<p class="text-sm text-emerald-300 font-medium">PDF generated with ${added} page(s).</p>`;
+                    meta.textContent = `Size: ${(pdfBlob.size / 1024).toFixed(1)} KB`;
+                    setStudioDownload(outUrl, 'pulsetools-images.pdf', 'Download PDF');
+                    status.textContent = 'PDF ready';
+                } else if (subId === 'pdf-to-images') {
+                    const buf = await studioFiles[0].arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                    const page = await pdf.getPage(1);
+                    const vp = page.getViewport({ scale: 1.5 });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = vp.width;
+                    canvas.height = vp.height;
+                    await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+                    const outUrl = canvas.toDataURL('image/png');
+                    prev.innerHTML = `<img src="${outUrl}" class="max-h-56 rounded-lg object-contain">`;
+                    meta.textContent = `Page 1 of ${pdf.numPages}`;
+                    setStudioDownload(outUrl, 'pdf-page-1.png', 'Download PNG');
+                    status.textContent = 'Page rendered';
+                } else if (subId === 'zip-create') {
+                    const zip = new JSZip();
+                    studioFiles.forEach(f => zip.file(f.name, f));
+                    const blob = await zip.generateAsync({ type: 'blob' });
+                    const outUrl = URL.createObjectURL(blob);
+                    prev.innerHTML = `<p class="text-sm text-emerald-300 font-medium">Packed ${studioFiles.length} file(s) into ZIP.</p>`;
+                    meta.textContent = `Archive size: ${(blob.size / 1024).toFixed(1)} KB`;
+                    setStudioDownload(outUrl, 'pulsetools-archive.zip', 'Download .ZIP');
+                    status.textContent = 'ZIP created';
+                } else if (subId === 'zip-extract') {
+                    const zip = await JSZip.loadAsync(studioFiles[0]);
+                    const names = Object.keys(zip.files).filter(n => !zip.files[n].dir);
+                    prev.innerHTML = `<div class="text-left text-xs text-slate-200 space-y-1 max-h-52 overflow-y-auto">${names.map(n => `<div>📄 ${escapeHtml(n)}</div>`).join('') || 'No files found.'}</div>`;
+                    meta.textContent = `${names.length} file(s) inside ${studioFiles[0].name}`;
+                    status.textContent = 'Archive inspected';
+                }
+            } catch (err) {
+                status.textContent = 'Processing error';
+                meta.textContent = err.message || 'Could not process file.';
+            }
+        }
+
+        function resetStudio() {
+            if (window._seqTimer) clearInterval(window._seqTimer);
+            studioFiles = [];
+            document.getElementById('studio-file-input').value = '';
+            document.getElementById('studio-preview-area').innerHTML = `<p class="text-sm text-slate-400">Choose a media category and upload a file to preview and process.</p>`;
+            document.getElementById('studio-meta-info').textContent = 'No output generated yet.';
+            document.getElementById('studio-action-buttons').innerHTML = '';
+            document.getElementById('studio-status-text').textContent = 'Ready';
+        }
+
+        // =========================================
+        // HISTORY DRAWER & MODE SWITCHING
         // =========================================
         function renderHistory() {
             const list = document.getElementById('history-list');
@@ -1352,21 +1785,67 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
             document.getElementById('history-drawer').classList.add('translate-x-full');
         }
 
+        function setMainMode(mode) {
+            document.getElementById('workspace-view').classList.add('hidden');
+            document.getElementById('hub-view').classList.remove('hidden');
+            const microBlock = document.getElementById('micro-tools-block');
+            const studioBlock = document.getElementById('media-studio-block');
+            const allBtn = document.getElementById('nav-all-btn');
+            const studioBtn = document.getElementById('nav-studio-btn');
+
+            if (mode === 'studio') {
+                microBlock.classList.add('hidden');
+                studioBlock.classList.remove('hidden');
+                studioBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition';
+                allBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition';
+            } else {
+                microBlock.classList.remove('hidden');
+                studioBlock.classList.remove('hidden');
+                allBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition';
+                studioBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-700/80 transition';
+            }
+        }
+
         // =========================================
         // EVENT BINDINGS & INIT
         // =========================================
+        document.getElementById('nav-all-btn').addEventListener('click', () => setMainMode('all'));
+        document.getElementById('nav-studio-btn').addEventListener('click', () => {
+            setMainMode('studio');
+            document.getElementById('media-studio-block').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('header-logo-btn').addEventListener('click', () => {
+            setMainMode('all');
+            currentToolId = null;
+            renderHub();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
         document.getElementById('btn-open-history').addEventListener('click', openHistory);
         document.getElementById('btn-close-history').addEventListener('click', closeHistory);
         document.getElementById('history-backdrop').addEventListener('click', closeHistory);
         document.getElementById('btn-clear-history').addEventListener('click', () => {
             historyItems = [];
-            try {
-                localStorage.removeItem(STORAGE_HISTORY);
-            } catch (err) {
-                // Ignore storage errors
-            }
+            try { localStorage.removeItem(STORAGE_HISTORY); } catch (err) {}
             renderHistory();
             showToast('History cleared');
+        });
+
+        document.getElementById('btn-open-request').addEventListener('click', openRequestModal);
+        document.getElementById('btn-save-request').addEventListener('click', () => {
+            const name = document.getElementById('req-tool-name').value.trim();
+            const notes = document.getElementById('req-tool-notes').value.trim();
+            if (!name) {
+                showToast('Please enter a tool name');
+                return;
+            }
+            const reqs = safeReadJson(STORAGE_REQUESTS, []);
+            reqs.unshift({ name, notes, date: new Date().toISOString() });
+            try { localStorage.setItem(STORAGE_REQUESTS, JSON.stringify(reqs)); } catch (err) {}
+            document.getElementById('req-tool-name').value = '';
+            document.getElementById('req-tool-notes').value = '';
+            document.getElementById('req-saved-msg').classList.remove('hidden');
+            showToast('Tool request saved!');
         });
 
         document.getElementById('btn-back-hub').addEventListener('click', () => {
@@ -1376,16 +1855,17 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
             renderHub();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-        document.getElementById('header-logo-btn').addEventListener('click', () => {
-            document.getElementById('workspace-view').classList.add('hidden');
-            document.getElementById('hub-view').classList.remove('hidden');
-            currentToolId = null;
-            renderHub();
+
+        document.getElementById('btn-workspace-share').addEventListener('click', () => {
+            if (!currentToolId) return;
+            const shareUrl = `${location.origin}${location.pathname}#tool=${encodeURIComponent(currentToolId)}`;
+            copyText(shareUrl, 'Tool link copied!');
         });
 
         document.getElementById('btn-workspace-pin').addEventListener('click', () => {
             if (currentToolId) togglePin(currentToolId);
         });
+
         document.getElementById('ws-copy-btn').addEventListener('click', () => {
             if (lastPlainOutput) copyText(lastPlainOutput);
         });
@@ -1411,9 +1891,37 @@ Hey [Name], bumping this gently in case it got buried. Happy to keep it zero-pre
             renderHub();
         });
 
-        // Initial Boot
+        // Keyboard shortcuts: '/' to focus search, 'Escape' to close modals/drawers
+        window.addEventListener('keydown', (e) => {
+            if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                e.preventDefault();
+                setMainMode('all');
+                searchInput.focus();
+            } else if (e.key === 'Escape') {
+                closeInfoModal();
+                closeRequestModal();
+                closeHistory();
+            }
+        });
+
+        // Studio bindings
+        document.getElementById('studio-subtool-select').addEventListener('change', onStudioSubToolChange);
+        document.getElementById('studio-file-input').addEventListener('change', (e) => handleStudioFiles(e.target.files));
+        document.getElementById('studio-run-btn').addEventListener('click', runStudioProcess);
+        document.getElementById('studio-reset-btn').addEventListener('click', resetStudio);
+
+        // Initial Render
         renderHub();
         renderHistory();
+        renderMediaCategoryTabs();
+        selectMediaCategory('Photo');
+
+        // Deep link support (#tool=id)
+        const hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+        const deepTool = hashParams.get('tool');
+        if (deepTool && TOOLS.some(t => t.id === deepTool)) {
+            openWorkspace(deepTool);
+        }
     </script>
 </body>
 </html>
